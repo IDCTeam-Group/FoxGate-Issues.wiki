@@ -1,4 +1,4 @@
-# ❓ I can add a custom API for detection of VPN if the plugin doesn't has in their default list?
+# 1. I can add a custom API for detection of VPN if the plugin doesn't has in their default list?
 **Yes**, you can integrate your own __**custom VPN detection API**__ if it’s not included in the plugin’s default list. To do so, check the configuration file for examples of other APIs or use the template provided below. If the API or configuration you’ve added doesn’t work as expected, you can use the command `/foxgate verbose` to review the response returned by the API and troubleshoot any issues.
 ```yaml
 'servicename':
