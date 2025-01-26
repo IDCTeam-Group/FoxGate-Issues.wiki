@@ -41,4 +41,7 @@
      # this is string, only put string, example:
      #
      # type: 'yes'
-     type: boolean```
+     type: boolean
+```
+
+Join to the discord server for more details or any question about adding a custom VPN service.
