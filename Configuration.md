@@ -48,7 +48,7 @@
 > [!WARNING]
 > ⚠️ This system **requires a working connection** to **IPInfo** or **Zowi Central**. If the file is missing or cannot be downloaded, ISP checks will stop functioning.
 
-FoxGate offers a Lite version of ISP/ASN-based blocking powered by data from **IPInfo** or **Zowi Central**. This feature lets you allow or deny player connections based on their `Internet Service Provider (ISP)`. This feature uses a periodically downloaded database (from IPInfo or Zowi Central) to identify the ISP of an IP address. Based on that data, **FoxGate** can block or bypass detections for specific ISPs.
+**FoxGate** offers a **Lite version** of `ISP/ASN-based` blocking powered by data from **IPInfo** or **Zowi Central**. This feature lets you allow or deny player connections based on their `Internet Service Provider (ISP)`. This feature uses a periodically downloaded database `(from IPInfo or Zowi Central)` to identify the ISP of an IP address. Based on that data, **FoxGate** can block or bypass detections for specific ISPs.
 
 > [!NOTE]
 > 🔒 For a more powerful, accurate, and faster solution, we recommend upgrading to our **Premium Edition**, which supports **MaxMind DB**.
@@ -154,6 +154,7 @@ But, in case you don't want whitelist connections from an **user** or **IP**, yo
         # Works like the configuration of the antivpn system.
         blacklist-name:
           - 'ImZowi'
+          - 'ImLowiii'
           - 'SirSpaceness'
           - '...'
         # Blacklist the bypass to this IP's.
@@ -261,6 +262,7 @@ But, in case you don't want blacklist connections from an **user** or **IP**, yo
         # Works like the configuration of the antivpn system.
         whitelist-name:
           - 'ImZowi'
+          - 'ImLowiii'
           - 'SirSpaceness'
           - '...'
         # Whitelist the detection to this IP's.
