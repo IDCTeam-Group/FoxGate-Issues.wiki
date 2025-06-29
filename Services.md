@@ -762,3 +762,139 @@ values:
     # Type to determine.
     type: boolean
 ```
+
+# ⛽ Rayzs DE
+* 📁 File: **rayzsde.yml**
+* 🔗 URL: https://www.rayzs.de/
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "HTML"
+# URL.
+url: "https://www.rayzs.de/provpn/api/proxy.php/?a={IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields: {}
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ SkyDB
+* 📁 File: **skydb.yml**
+* 🔗 URL: http://ipcheck.skydb.de/
+
+> [!NOTE]
+> - Unlimited requests, no key.
+
+> [!WARNING]
+> This service it's **disabled by default** because **their big delay of response**.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# URL.
+url: "http://ipcheck.skydb.de/getinfo?ip={IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "Hosting"
+    - "Proxy"
+    - "VPN"
+    - "TOR"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ VPNAPI
+* 📁 File: **vpnapi.yml**
+* 🔗 URL: https://vpnapi.io/
+
+> [!NOTE]
+> 💼 https://vpnapi.io/signup
+> - 100 daily requests, no key.
+> - 1k daily requests, free account.
+> - 10k-200k daily requests, paid account.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Set empty to don't use one. Don't delete this field!
+key: ""
+# URL.
+url: "https://vpnapi.io/api/{IP}?key={KEY}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "security.vpn"
+    - "security.proxy"
+    - "security.tor"
+    - "security.relay"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ VPN-API XYZ
+* 📁 File: **vpnapi-xyz.yml**
+* 🔗 URL: https://vpn-api.xyz/
+* 🔑 Autokey: https://vpn-api.xyz/getkey.php
+
+> [!NOTE]
+> 💼 https://vpn-api.xyz/dashboard
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://vpn-api.xyz/detector?key={KEY%}&host={IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "is_proxy"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ VPNBlocker
+* 📁 File: **vpnblocker.yml**
+* 🔗 URL: https://vpnblocker.net/
+
+> [!NOTE]
+> 💼 https://vpnblocker.net/
+> - 500 monthly requests, no key/free.
+> - Unlimited requests, paid.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Headers in case is necessary.
+#
+# Set to: 'headers: []' to disable.
+headers:
+    'X-API-KEY': 'KEY'
+# URL.
+url: "https://api.vpnblocker.net/v2/json/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "host-ip"
+    # Type to determine.
+    type: boolean
+```
