@@ -322,3 +322,443 @@ values:
     # Type to determine.
     type: boolean
 ```
+
+# ⛽ IP-API
+* 📁 File: **ip-api.yml**
+* 🔗 URL: https://ip-api.com/
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# URL.
+url: "http://ip-api.com/json/{IP}?fields=status,message,proxy,hosting,query"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "proxy"
+    - "hosting"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ IPAPI IS
+* 📁 File: **ipapi-is.yml**
+* 🔗 URL: https://ipapi.is/
+
+> [!NOTE]
+> 💼 https://ipapi.is/app/signup
+> - 1k daily requests, free account or without key (IP-based for limit). 
+> - 10k daily requests, pay $10 monthly.
+> - 20k daily requests, pay $20 monthly.
+> - 50k daily requests, pay $50 monthly.
+> - 100k daily requests, pay $100 monthly.
+> - 2M daily requests, pay $200 monthly.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# You can use this field in case you
+# has an account in this page.
+key: ""
+# URL.
+url: "https://api.ipapi.is/?q={IP}&key={KEY}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "is_datacenter"
+    - "is_tor"
+    - "is_proxy"
+    - "is_vpn"
+    - "is_abuser"
+    - "is_bogon" # Read more about this in https://ipgeolocation.io/blog/bogon-ip-addresses
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ IPDetective
+* 📁 File: **ipdetective.yml**
+* 🔗 URL: https://ipdetective.io/
+
+> [!NOTE]
+> 💼 https://ipdetective.io/login
+> - 1k daily requests, free account.
+> - 30k daily requests, basic account.
+> - 80k daily requests, premium account.
+> - 200k daily requests, enterprise account.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Headers in case is necessary.
+#
+# Set to: 'headers: []' to disable.
+headers:
+    'x-api-key': 'KEY'
+# URL.
+url: "https://api.ipdetective.io/ip/{IP}?info=true"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "type"
+    # Type to determine.
+    type: ["vpn", "datacenter", "bot", "proxy"]
+```
+
+# ⛽ IPGeolocation (Paid Service)
+* 📁 File: **ipgeolocation.yml**
+* 🔗 URL: https://ipgeolocation.io/
+
+> [!NOTE]
+> 💼 https://ipgeolocation.io/login
+> - 150k monthly requests, Bronze ($15)
+> - 1M monthly requests, Solver ($65)
+> - 6M monthly requests, Gold ($200)
+> - 120M+ monthly requests, Enterprise.
+
+> [!WARNING]
+> This is a **PAID SERVICE**, require starting from **$15 monthly subscription** for using **IP-security** feature. First plan it's **$15** __(Bronze)__.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://api.ipgeolocation.io/ipgeo?apiKey={KEY}&ip={IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "security.is_tor"
+    - "security.is_proxy"
+    - "security.is_cloud_provider"
+    - "security.is_known_attacker"
+    - "security.is_anonymous"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ IPHub
+* 📁 File: **iphub.yml**
+* 🔗 URL: https://iphub.info/
+
+> [!NOTE]
+> 💼 https://iphub.info/login
+> - 1k daily requests, free account.
+> - 10k-200k daily requests, paid account.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Headers in case is necessary.
+#
+# Set to: 'headers: []' to disable.
+headers:
+    'X-Key': 'KEY'
+# URL.
+url: "https://v2.api.iphub.info/ip/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "block"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ IPHunter
+* 📁 File: **iphunter.yml**
+* 🔗 URL: https://www.iphunter.info/
+
+> [!NOTE]
+> 💼 https://www.iphunter.info/user/register
+> - 1k daily requests, free account.
+> - 60k-20M daily requests, paid account.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Headers in case is necessary.
+#
+# Set to: 'headers: []' to disable.
+headers:
+    'X-Key': 'KEY'
+# URL.
+url: "https://www.iphunter.info:8082/v1/ip/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "data.block"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ IPQualityScore
+* 📁 File: **ipqualityscore.yml**
+* 🔗 URL: https://www.ipqualityscore.com/
+
+> [!NOTE]
+> 💼 -https://www.ipqualityscore.com/user/dashboard
+> - 5k monthly requests, free account.
+> - 500k monthly requests, "SMB Basic" plan.
+> - 1M monthly requests, "SMB Premium" plan.
+> - 4M monthly requests, "SMB Enhanced" plan.
+> - "CUSTOM" monthly requests, "Enterprise" plan.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://ipqualityscore.com/api/json/ip/{KEY}/{IP}?strictness=0&allow_public_access_points=true"
+# Values to check.
+values:
+    # Fields to check.
+    # "bot_status" and "recent_abuse" can probably detect bots, I added for better detection in
+    # some services of VPN. If you get false flags of this, delete both values and try.
+    fields:
+    - "proxy"
+    - "vpn"
+    - "tor"
+    - "bot_status"
+    - "recent_abuse"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ IPQuery
+* 📁 File: **ipquery.yml**
+* 🔗 URL: https://ipquery.io/
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# URL.
+url: "https://api.ipquery.io/{IP}?format=json"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "risk.is_vpn"
+    - "risk.is_tor"
+    - "risk.is_datacenter"
+    - "risk.is_proxy"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ IPRisk
+* 📁 File: **iprisk.yml**
+* 🔗 URL: https://api.iprisk.info/
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# URL.
+url: "https://api.iprisk.info/v1/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "vpn"
+    - "data_center"
+    - "open_proxy"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ IPStack
+* 📁 File: **ipstack.yml**
+* 🔗 URL: https://ipstack.com/
+
+> [!NOTE]
+> 💼 https://ipstack.com/signup/free
+> - 100 monthly requests, free account.
+> - 50k monthly requests, basic account.
+> - 500k monthly requests, professional account.
+> - 2M monthly requests, professional plus account.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://api.ipstack.com/{IP}?access_key={KEY}&security=1"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "security.is_proxy"
+    - "security.is_crawler"
+    - "security.is_tor"
+    - "security.hosting_facility"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ MITL
+* 📁 File: **mitl.yml**
+* 🔗 URL:  https://antivpn.mitl.it/api/v1/checkip
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# URL.
+url: "https://antivpn.mitl.it/api/v1/checkip?ip={IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "isVPN"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ Negativity API
+* 📁 File: **negativity-api.yml**
+* 🔗 URL: https://negativity.fr/
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# URL.
+url: "https://api.negativity.fr/ip/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "proxy"
+    - "vpn"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ ProtectCord
+* 📁 File: **protectcord.yml**
+* 🔗 URL: https://protectcord.com/discord
+
+> [!NOTE]
+> - 10 requests per minute, key required.
+> - Unlimited requests per minute, pay.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://api.protectcord.com/checkip/{IP}?key={KEY}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "is_bogon"
+    - "is_crawler"
+    - "is_datacenter"
+    - "is_tor"
+    - "is_proxy"
+    - "is_vpn"
+    - "is_abuser"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ ProxyCheck
+* 📁 File: **proxycheck.yml**
+* 🔗 URL: https://proxycheck.io/
+
+> [!NOTE]
+> 💼 https://proxycheck.io/pricing
+> - 100 daily requests, no key.
+> - 1k daily requests, free account.
+> - 10k-512m daily requests, paid account.
+
+> [!WARNING]
+> This use **2 requets**, why? We use the field `'vpn=3'` (3) to check for __vpn and proxy__, in the Documentation say this will use 2 request instead of 1. Set to '1' for only check 'VPN' or '2' to only check 'PROXY', and only use 1 request.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://proxycheck.io/v2/{IP}?vpn=3&key={KEY}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "{IP}.proxy"
+    - "{IP}.vpn"
+    # Type to determine.
+    type: "yes"
+```
+
+# ⛽ ProxyRadar
+* 📁 File: **proxyradar.yml**
+* 🔗 URL: https://proxyradar.io/
+
+> [!NOTE]
+> 💼 https://proxyradar.io/login
+> - 1k daily requests, free account.
+> - 10k daily requests, "Personal" plan.
+> - 50k daily requests, "Pro" plan.
+> - 100k daily requests, "Business" plan.
+> - 200k daily requests, "Enterprise" plan.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://proxyradar.io/v1/check?key={KEY}&ip={IP}&format=json"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "proxy"
+    # Type to determine.
+    type: boolean
+```
