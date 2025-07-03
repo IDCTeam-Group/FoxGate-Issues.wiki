@@ -1,5 +1,27 @@
 This it's an alternative page to view all real comments for our default services.
 
+# ⭐🦊 Zowi's Central
+* 📁 File: **zowicentral.yml**
+* 🔗 URL: https://central.zowi.gay/
+
+> [!NOTE]
+> - Unlimited requests, no key. Based in our ASN List (default and extended) for detecting VPN/Proxy services, being mantained by our buyers and the creator of the plugin.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# URL.
+url: "https://central.zowi.gay/check/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "malicious"
+    # Type to determine.
+    type: boolean
+```
+
 # ⛽ 2IP
 * 📁 File: **2ip.yml**
 * 🔗 URL: https://2ip.io/
