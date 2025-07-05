@@ -1,5 +1,5 @@
-# 1. How can I add a custom API in case the plugin doesn't has in default list?
-The plugin allows to the people creating their own API for checking `VPN`, `Proxy` and more. To create a custom service, it's too easy, you need to enter to the folder `services` and create a file `.yml`, which you need to enter the template.
+# 1. How can I add a custom API in case the plugin doesn't have one in the default list?
+This plugin allows you to create your own API to check for `VPN's`, `Proxy's` and more. To create a custom service, navigate to the `services` folder and create a  `.yml` file where you can paste in the following template.
 
 
 ## 💼 Template for creating a new service.
@@ -74,9 +74,9 @@ values:
     type: boolean
 ```
 > [!WARNING]
-> 📚 We recommend check the model which the API uses, if their output it's **JSON**, you need to use in `model` field: `JSON`, in case it's only a **HTML**, use `HTML` or if **it's in LIST**, use `CONTAINS` (this follow case sensetive).
+> 📚 We recommend checking the model the API uses. If its output is in **JSON**, you need to put `JSON` in the `model` field. If its in **HTML**, use `HTML` or if **it's in LIST**, use `CONTAINS` (this is case sensitive).
 
-After creating, you can do `/fg reload` to reload the **configuration file**, **services** and **modules**. Test if this __works correctly__, check if this works with `/fg verbose` while joining or using `/fg check`, and enable `/fg debug` for view the **output of the API**.
+After creating, you can do `/fg reload` to reload the **configuration file**, **services** and **modules**. To test if it's __works correctly__, check with `/fg verbose` while joining or use `/fg check`, and enable `/fg debug` to view the **output of the API**.
 
 ## 📁 Example with 'Zowi Central'.
 ```yaml
@@ -135,9 +135,9 @@ values:
 
 ![Example](https://github.com/user-attachments/assets/d2edd8b6-776f-4f3a-8127-59b915321f99)
 
-## 💡 How to understand the debug.
-From the message from above, we leaved some numbers for indicate which says every message from it.
-1. Are the fields from `fields`, which will search for the 'type' value `(where 'boolean' value will search for 'true'/'false', '0'/'1' or '!0'/'!1' values)`. That message comes from this part:
+## 💡 Understanding the debug.
+The numbers in the image indicate the following.
+1. Is the fields from `fields`, which will search for the 'type' value `(where 'boolean' value will search for 'true'/'false', '0'/'1' or '!0'/'!1' values)`. That message comes from this part:
 ```yaml
 # 💡 Values to check.
 values:
@@ -158,27 +158,27 @@ values:
     # boolean, like: 'true'/'false' or '0'/'1'.
     type: boolean
 ```
-2. The second message output the **response of the API**. This will help you in check what content **return the API**, so you can view transparency of that **requested service** (it's extremely useful in case you're adding an API).
+2. The **response from the API**. This will help you in checking what content the API returns which can vary across services. (It's extremely useful when adding an API).
 ```
 [FGP] [DEBUG] Service zowicentral - Response: {"ip":"1.1.1.1","asn":{"asn":13335,"organization":"CLOUDFLARENET"},"malicious":true}
 ```
-3. Says the fields where it's **Scanned**, in this message, `values=` are the field's from the **output request** and `fV=` are the value founded `(from the 'type' field in the configuration)`. If the plugin found the `field` with the `value` required, the plugin will mark this has VPN/Proxy. And, the final, **FoxGate** returns if in that service was flagged, in this case, `final=true`, means was flagged.
+3. Fields that were scanned. `values=` are the field's from the **output request** and `fV=` are the values that were found `(from the 'type' field in the configuration)`. If the plugin found the `field` with the `value` required, the plugin will mark it as a VPN/Proxy. **FoxGate** returns if that service was flagged, in this case, `final=true`, means it was flagged.
 ```
 [16:16:22 INFO]: [FGP] [DEBUG] Service zowicentral (values=malicious) (fV=true).
 [16:16:22 INFO]: [FGP] [DEBUG] Service zowicentral (final=true)
 ```
 
 > [!TIP]
-> 🔒 See examples in our **list of services** from [**Services - Wiki of FoxGate**](https://github.com/IDCTeam-Group/FoxGate-Issues/wiki/Services) in case it's necessary or join to [**our discord server for ask questions**](https://discord.idcteam.xyz/).
+> 🔒 See examples in our **list of services** from [**Services - Wiki of FoxGate**](https://github.com/IDCTeam-Group/FoxGate-Issues/wiki/Services) or join [**our discord server to ask questions**](https://discord.idcteam.xyz/).
 
-# 2. How to configure the module ISP Provider Detection (Lite ASN Module)
+# 2. How to configure ISP Provider Detection (Lite ASN Module)
 > [!WARNING]
-> ⚠️ This system **requires a working connection** to **IPInfo** or **Zowi Central**. If the file is missing or cannot be downloaded, ISP checks will stop functioning.
+> ⚠️ This system **requires a working connection** to **IPInfo** or **Zowi Central**. If the file is missing or cannot be downloaded, ISP checks will stop occuring.
 
 **FoxGate** offers a **Lite version** of `ISP/ASN-based` blocking powered by data from **IPInfo** or **Zowi Central**. This feature lets you allow or deny player connections based on their `Internet Service Provider (ISP)`. This feature uses a periodically downloaded database `(from IPInfo or Zowi Central)` to identify the ISP of an IP address. Based on that data, **FoxGate** can block or bypass detections for specific ISPs.
 
 > [!NOTE]
-> 🔒 For a more powerful, accurate, and faster solution, we recommend upgrading to our **Premium Edition**, which supports **MaxMind DB**.
+> 🔒 For a more powerful, accurate, and quick solution, we recommend upgrading to **Premium Edition**, which supports **MaxMind DB**.
 
 ## 💼 How to setup it?
 1. To enable ISP detection, you first need an **API token from IPInfo**. Create a free account here:
@@ -196,10 +196,10 @@ Find **the API Token** section and copy your token:
 ![](https://i.imgur.com/Thirs99.png)
 
 > [!CAUTION]
-> ⚠️ **Note:** The image above does **not** show my token — your real token will appear where the arrow is pointing.
+> ⚠️ **Note:** The image above does **not** show a token — your real token will appear where the arrow is pointing.
 
-2. Add the Token to Your Configuration
-Paste the copied token into your configuration file under the `isp` section like so:
+2. Add the Token to Your Config
+Paste the copied token into your config file under the `isp` section like so:
 ```yaml
    # ISP Provider Detection
    # - Limit connections and/or allow bypass if a player is using
@@ -240,10 +240,10 @@ Paste the copied token into your configuration file under the `isp` section like
 
 > [!CAUTION]
 > ⚠️ **Alternative:** You can enable `zowi_database: true` to download the database from [Zowi Central](https://central.zowi.gay/).
-> However, this method may be unstable and slower on certain hostings.
-> **We strongly recommend using your IPInfo token instead.**
+> However, this method may be unstable and slower on certain hosts.
+> **We strongly recommend using an IPInfo token instead.**
 
-## 🧰 How can I make a ISP get whitelisted or blacklisted?
+## 🧰 How can I whitelist or blacklist an ISP?
 You can whitelist (bypass) or blacklist a specific **Internet Service Provider** (ISP) based on its name or IP address.
 
 ### ➡ Bypass
@@ -268,14 +268,14 @@ Allow specific ISPs to bypass VPN detections by adding them to the list:
           - '127.0.0.1'
 ```
 
-When you get their ISP, you need to put in the `list` field their name, example, you get the **ISP** of the IP `1.1.1.1` (it's `Cloudflare, Inc.`, aka Cloudflare Warp), you can put in, like:
+Put the **ISP** of an IP in the `list`. For example with the IP `1.1.1.1` (it's `Cloudflare, Inc.`, aka Cloudflare Warp), you can put in:
 ```yaml
         list:
         - 'Cloudflare, Inc.'
         # - 'Google LLC'
 ```
 
-But, in case you don't want whitelist connections from an **user** or **IP**, you can use the option `blacklist-name` for prevent the bypass in certain user or `blacklist-ip` for certain IP's.
+If you don't want to whitelist the connections from a **user** or **IP**, you can use the options `blacklist-name` or `blacklist-ip` to prevent certain users or IP's from bypassing getting blocked.
 ```yaml
         # Blacklist the bypass to this name's.
         # Works like the configuration of the antivpn system.
@@ -293,7 +293,7 @@ But, in case you don't want whitelist connections from an **user** or **IP**, yo
 ```
 
 ### ➡ Blocker
-Instead of allowing certain ISPs to bypass detection, you can use the **Blocker system** to block or allow players entirely **based on their ISP**, before even checking for VPN/Proxy. This feature works like **whitelist** `(allow the access to the ISPs listed)` and **blacklist** `(block the access to the ISPs listed)`.
+Instead of allowing certain ISPs to bypass detection, you can use the **Blocker system** to block or allow players entirely **based on their ISP**, before even checking if their IP is from a VPN/Proxy. This feature works like a **whitelist** `(allow the access to the ISPs listed)` and **blacklist** `(block the access to the ISPs listed)`.
 ```yaml
      # Whitelist/blacklist connections from X ISPs.
      # The player is blocked from joining but the IP doesn't get verified!
@@ -365,7 +365,7 @@ Instead of allowing certain ISPs to bypass detection, you can use the **Blocker 
         status: '<gold>Blocked by their ISP.'
 ```
 
-When you get their ISP, you need to put in the `list` field their name, example, you get the **ISP** of the IP `1.1.1.1` (it's `Cloudflare, Inc.`, aka Cloudflare Warp), you can put in, like:
+The `list` field contains the **ISP** of the IP like with `1.1.1.1` (it's `Cloudflare, Inc.`, aka Cloudflare Warp), so you could add it to the list:
 ```yaml
         list:
         - 'InMotion Hosting, Inc.'
@@ -383,7 +383,7 @@ When you get their ISP, you need to put in the `list` field their name, example,
         - 'Cloudflare, Inc.'
 ```
 
-But, in case you don't want blacklist connections from an **user** or **IP**, you can use the option `whitelist-name` for prevent the block in certain user or `whitelist-ip` for certain IP's.
+If you don't want to blacklist the connections from a **user** or **IP**, you can use the options `whitelist-name` or `whitelist-ip` to stop certain users or IP's from getting blocked.
 ```yaml
         # Whitelist the detection to this name's.
         # Works like the configuration of the antivpn system.
@@ -400,7 +400,7 @@ But, in case you don't want blacklist connections from an **user** or **IP**, yo
           - '...'
 ```
 
-## 🔍 How to find their ISP?
+## 🔍 How to find the ISP from an IP?
 To find the ISP of a given IP:
 
 1. Visit: `https://ipinfo.io/{IP}` - Example: `https://ipinfo.io/1.1.1.1`
@@ -412,4 +412,4 @@ ASN: AS13335 - Cloudflare, Inc.
 ```
 Cloudflare, Inc.
 ```
-4. Put in the list for **Bypass** or **Blacklist** for their ISP.
+4. Put it in the ISP lists for **Bypass** or **Blacklist**.
