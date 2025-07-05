@@ -1,48 +1,175 @@
-# 1. I can add a custom API for detection of VPN if the plugin doesn't has in their default list?
-**Yes**, you can integrate your own __**custom VPN detection API**__ if it’s not included in the plugin’s default list. To do so, check the configuration file for examples of other APIs or use the template provided below. If the API or configuration you’ve added doesn’t work as expected, you can use the command `/foxgate verbose` to review the response returned by the API and troubleshoot any issues.
+# 1. How can I add a custom API in case the plugin doesn't has in default list?
+The plugin allows to the people creating their own API for checking `VPN`, `Proxy` and more. To create a custom service, it's too easy, you need to enter to the folder `services` and create a file `.yml`, which you need to enter the template.
+
+
+## 💼 Template for creating a new service.
 ```yaml
-'servicename':
-  # Enable this service?
-   enabled: true
-   # Add this field in case requere key.
-   key: "KEY"
-   # Add the model to request the page, this
-   # use JSON in case is invalid the value or
-   # is not set.
-   #
-   # Supported:
-   # JSON, HTML
-   model: "JSON"
-   # This field is necessary. Insert your
-   # service URL.
-   #
-   # Remember:
-   # %IP% = Return player's ip.
-   # %KEY% = Return 'key' field value.
-   url: "https://example-antivpn.com/check/%IP%?key=%KEY%"
-   # Headers in case is necessary.
-   #
-   # Set to: 'headers: []' to disable or only don't
-   # add in the settings for this service.
-   headers:
-     'Example-header': 'KEY'
-   # Values to check.
-   # This equal is necessary to determine.
-   values:
-    # Fields to check.
-     # In case you disable this with adding
-     # 'fields: {}' to exclude and only get if
-     # 'type' option contains in the final request.
-     # This is a example.
-     fields:
-    - "vpn"
-     # Type to determine.
-     # If this return true/false, use "boolean", in case
-     # this is string, only put string, example:
-     #
-     # type: 'yes'
-     type: boolean
+#  __                 _              
+# / _\ ___ _ ____   _(_) ___ ___ ___ 
+# \ \ / _ | '__\ \ / | |/ __/ _ / __|
+# _\ |  __| |   \ V /| | (_|  __\__ \
+# \__/\___|_|    \_/ |_|\___\___|___/
+#  
+# The configuration is generated with our File Manager,
+# which overrides the real comments. See the description of
+# every available services in our GitHub repository of
+# issues and wiki.
+#  
+# 💼 GitHub:
+# https://github.com/IDCTeam-Group/FoxGate-Issues/wiki/Services
+#  
+# 📚 Note: Use 'Ctrl+F' to search the service, and put the file
+# name for search more easy. ^^
+
+# 🔩 Enable this service?
+enabled: true
+# 🔑 Add this field in case require key.
+# - This is used for '{KEY}' variable in the
+#   headers or URL fields.
+key: ''
+
+# 📚 Model of the response.
+# - Add the model to handle the response of
+#   the API. Check the response type and set one
+#   correctly for making this works properly.
+#  
+# 📁 Supported values:
+# - HTML
+# - JSON
+# - CONTAINS
+model: JSON
+# 🔗 URL of the API.
+# - This field is important, insert the URL of
+#   the service for response.
+#  
+# 📁 Supported placeholders:
+# - {IP} - Return the player's IP.
+# - {KEY} - Return 'key' field value.
+url: https://myantivpn.com/check/{IP}
+# ⛓ Headers to use.
+# - Set custom headers in case it's required.
+#   The values can be in List or Map.
+#  
+# 📚 Note: Set to '[]' or '{}' to disable.
+headers: {
+    }
+
+# 💡 Values to check.
+values:
+    
+    # 🧩 Fields to check.
+    # - Disable the fields to check with using
+    #   the value '{}'. If you exclude this value,
+    #   field 'type' will check if the final
+    #   response contains that value.
+    fields:
+    - VPN
+    # 🚩 Type to determine.
+    # - Determine which value needs to determine
+    #   if the connection it's a VPN/Proxy or another,
+    #   this will check for a String.
+    #  
+    # 📚 Note: Use 'boolean' for check for any boolean
+    # boolean, like: 'true'/'false' or '0'/'1'.
+    type: boolean
 ```
+> [!WARNING]
+> 📚 We recommend check the model which the API uses, if their output it's **JSON**, you need to use in `model` field: `JSON`, in case it's only a **HTML**, use `HTML` or if **it's in LIST**, use `CONTAINS` (this follow case sensetive).
+
+After creating, you can do `/fg reload` to reload the **configuration file**, **services** and **modules**. Test if this __works correctly__, check if this works with `/fg verbose` while joining or using `/fg check`, and enable `/fg debug` for view the **output of the API**.
+
+## 📁 Example with 'Zowi Central'.
+```yaml
+# 🔩 Enable this service?
+enabled: true
+# 🔑 Add this field in case require key.
+# - This is used for '{KEY}' variable in the
+#   headers or URL fields.
+key: ''
+
+# 📚 Model of the response.
+# - Add the model to handle the response of
+#   the API. Check the response type and set one
+#   correctly for making this works properly.
+#  
+# 📁 Supported values:
+# - HTML
+# - JSON
+# - CONTAINS
+model: JSON
+# 🔗 URL of the API.
+# - This field is important, insert the URL of
+#   the service for response.
+#  
+# 📁 Supported placeholders:
+# - {IP} - Return the player's IP.
+# - {KEY} - Return 'key' field value.
+url: https://central.zowi.gay/check/{IP}
+# ⛓ Headers to use.
+# - Set custom headers in case it's required.
+#   The values can be in List or Map.
+#  
+# 📚 Note: Set to '[]' or '{}' to disable.
+headers: {
+    }
+
+# 💡 Values to check.
+values:
+    
+    # 🧩 Fields to check.
+    # - Disable the fields to check with using
+    #   the value '{}'. If you exclude this value,
+    #   field 'type' will check if the final
+    #   response contains that value.
+    fields:
+    - malicious
+    # 🚩 Type to determine.
+    # - Determine which value needs to determine
+    #   if the connection it's a VPN/Proxy or another,
+    #   this will check for a String.
+    #  
+    # 📚 Note: Use 'boolean' for check for any boolean
+    # boolean, like: 'true'/'false' or '0'/'1'.
+    type: boolean
+```
+
+![Example](https://github.com/user-attachments/assets/d2edd8b6-776f-4f3a-8127-59b915321f99)
+
+## 💡 How to understand the debug.
+From the message from above, we leaved some numbers for indicate which says every message from it.
+1. Are the fields from `fields`, which will search for the 'type' value `(where 'boolean' value will search for 'true'/'false', '0'/'1' or '!0'/'!1' values)`. That message comes from this part:
+```yaml
+# 💡 Values to check.
+values:
+    
+    # 🧩 Fields to check.
+    # - Disable the fields to check with using
+    #   the value '{}'. If you exclude this value,
+    #   field 'type' will check if the final
+    #   response contains that value.
+    fields:
+    - malicious
+    # 🚩 Type to determine.
+    # - Determine which value needs to determine
+    #   if the connection it's a VPN/Proxy or another,
+    #   this will check for a String.
+    #  
+    # 📚 Note: Use 'boolean' for check for any boolean
+    # boolean, like: 'true'/'false' or '0'/'1'.
+    type: boolean
+```
+2. The second message output the **response of the API**. This will help you in check what content **return the API**, so you can view transparency of that **requested service** (it's extremely useful in case you're adding an API).
+```
+[FGP] [DEBUG] Service zowicentral - Response: {"ip":"1.1.1.1","asn":{"asn":13335,"organization":"CLOUDFLARENET"},"malicious":true}
+```
+3. Says the fields where it's **Scanned**, in this message, `values=` are the field's from the **output request** and `fV=` are the value founded `(from the 'type' field in the configuration)`. If the plugin found the `field` with the `value` required, the plugin will mark this has VPN/Proxy. And, the final, **FoxGate** returns if in that service was flagged, in this case, `final=true`, means was flagged.
+```
+[16:16:22 INFO]: [FGP] [DEBUG] Service zowicentral (values=malicious) (fV=true).
+[16:16:22 INFO]: [FGP] [DEBUG] Service zowicentral (final=true)
+```
+
+> [!TIP]
+> 🔒 See examples in our **list of services** from [**Services - Wiki of FoxGate**](https://github.com/IDCTeam-Group/FoxGate-Issues/wiki/Services) in case it's necessary or join to [**our discord server for ask questions**](https://discord.idcteam.xyz/).
 
 # 2. How to configure the module ISP Provider Detection (Lite ASN Module)
 > [!WARNING]
