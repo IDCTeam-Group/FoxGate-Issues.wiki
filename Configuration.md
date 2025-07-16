@@ -199,7 +199,8 @@ Find **the API Token** section and copy your token:
 > ⚠️ **Note:** The image above does **not** show a token — your real token will appear where the arrow is pointing.
 
 2. Add the Token to Your Config
-Paste the copied token into your config file under the `isp` section like so:
+
+Go to path 📁 `/plugins/FoxGate/modules/ispfilter.yml`, and paste the copied token into your config file under the `IPInfo` section like so:
 ```yaml
 provider:
     
@@ -269,7 +270,7 @@ provider:
 > [!CAUTION]
 > ⚠️ **Alternative:** You can put `ZC` to download the database from [Zowi Central](https://central.zowi.gay/).
 > However, this method may be unstable and slower on certain hosts.
-> **We strongly recommend using an IPInfo token instead.** Use it like **main provider** `(put in 'use' field the value 'IPInfo')` or add it to fallback for load it in case `ZC` it's down/unstable.
+> **We strongly recommend using an IPInfo token instead**, use it like **main provider** `(put in 'use' field the value 'IPInfo')` or add it to fallback for load it in case `ZC` it's down/unstable.
 
 ## 🧰 How can I whitelist or blacklist an ISP?
 You can whitelist (bypass) or blacklist a specific **Internet Service Provider** (ISP) based on its name or IP address.
