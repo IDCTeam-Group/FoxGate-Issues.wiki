@@ -1,4 +1,4 @@
-This it's an alternative page to view all real comments for our default services.
+This it's an alternative page to view all real comments for our default services. Do you want create your custom service or add one that doesn't exists? [Click here to see the tutorial, it's extremely easy implement one](https://github.com/IDCTeam-Group/FoxGate-Issues/wiki/Configuration#1-how-can-i-add-a-custom-api-in-case-the-plugin-doesnt-have-one-in-the-default-list)!
 
 # ⭐🦊 Zowi's Central
 * 📁 File: **zowicentral.yml**
