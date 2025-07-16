@@ -201,47 +201,75 @@ Find **the API Token** section and copy your token:
 2. Add the Token to Your Config
 Paste the copied token into your config file under the `isp` section like so:
 ```yaml
-   # ISP Provider Detection
-   # - Limit connections and/or allow bypass if a player is using
-   #   an allowed or disallowed ISP.
-   #   This feature works by downloading a file from Zowi Central/IPInfo
-   #   containing a list of ISPs based on their IP addresses.
-   #
-   # (!) This only works if the file is successfully downloaded from
-   #     Zowi Central/IPInfo. If the site goes down and the file is deleted
-   #     locally, the feature will stop working.
-   #     We always strive to keep the service stable and online.
-   #
-   # REMEMBER! This is a Lite "ASN" module, you could purchase our
-   # Premium Edition for a complete and perfect alternative of this.
-   # The complete module, works with MaxMind DB, which works faster,
-   # more optimized, complete list of IP's, extensive support, etc.
-   isp:
-     # You want to download in Zowi's Central the database
-     # files? If you has enabled this, this will be downloading
-     # in Zowi's Central instead of IPInfo. (this update every
-     # 12 hours and has ratelimit of 10 downloads per 10
-     # minutes)
-     #
-     # (!) This could be unstable, it's only recommended
-     #     use this option in case you need fast, first
-     #     startup or you already received ratelimit in
-     #     IPInfo.
-     zowi_database: false
-     
-     # Enter here your key of IPInfo for enabling this
-     # feature, if you leave this empty, this disable
-     # this feature. This is used to download
-     # the database.
-     #
-     # Get a key from: https://ipinfo.io/login
-     key: "{PUT YOUR TOKEN HERE}"
+provider:
+    
+    #  
+    #  🚩 DISABLE
+    #     Use this value for disable ISP Module in case
+    #     you don't need this feature.
+    #  
+    #  💼 ZC (Zowi's Central)
+    #     Download the database from 'Zowi Central', this
+    #     option could be unstable sometimes, for their
+    #     web-hosting. The database it's updated every 12
+    #     hours automatically.
+    #     ⭐ Recommended in case it's first setup or you
+    #       reached ratelimit from 'IP-Info'.
+    #     🔗 https://central.zowi.gay/
+    #  
+    #  💼 IPInfo
+    #     Download the database from IPInfo, this is
+    #     the real provider, which offers stable download
+    #     of the database. A key it's required for this.
+    #     ⭐ Recommended in case you want stability and
+    #       has a key.
+    #     🔗 https://ipinfo.io/
+    #  
+    #  💼 Custom
+    #     You can make your own hosting for downloading the
+    #     database? Put a custom URL for making it downloading,
+    #     but, needs to follow some requeriments.
+    #     ⚠ Requeriments:
+    #        - Needs to be a '.mmdb' file.
+    #        - Needs to be descompressed.
+    #        - Needs to follow IPInfo format.
+    #        - Needs to return file size in header (avoid issues).
+    #        - Needs to be HTTPS always.
+    #  
+    # If you has questions about this selection, please,
+    # join to our discord server.
+    # ➡ https://discord.zowi.gay/
+    use: ZC
+    
+    # 🚩 Fallback API in case the primary fails.
+    fallback:
+    - IPInfo
+    
+    # Configuration in case it's being using IPInfo.
+    # 🔗 https://ipinfo.io/
+    ipinfo:
+        
+        # 🔑 Enter here your key of IPInfo.
+        # - Insert your key from IPInfo (https://ipinfo.io/) in case you
+        #   don't want to use Zowi's Central for downloading the database.
+        #   This option it's extremely recommended.
+        #  
+        # 💼 GitHub:
+        # https://github.com/IDCTeam-Group/FoxGate-Issues/wiki/Configuration#-how-to-setup-it
+        key: '{PUT YOUR TOKEN OF IPINFO HERE}'
+    
+    # Configuration in case you're sure to use one Custom.
+    # 📚 Note: Follow the requeriments from the description.
+    custom:
+        
+        # 🔗 Put the URL from were download this database.
+        url: ''
 ```
 
 > [!CAUTION]
-> ⚠️ **Alternative:** You can enable `zowi_database: true` to download the database from [Zowi Central](https://central.zowi.gay/).
+> ⚠️ **Alternative:** You can put `ZC` to download the database from [Zowi Central](https://central.zowi.gay/).
 > However, this method may be unstable and slower on certain hosts.
-> **We strongly recommend using an IPInfo token instead.**
+> **We strongly recommend using an IPInfo token instead.** Use it like **main provider** `(put in 'use' field the value 'IPInfo')` or add it to fallback for load it in case `ZC` it's down/unstable.
 
 ## 🧰 How can I whitelist or blacklist an ISP?
 You can whitelist (bypass) or blacklist a specific **Internet Service Provider** (ISP) based on its name or IP address.
