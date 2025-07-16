@@ -163,6 +163,46 @@ values:
     type: "Y"
 ```
 
+# ⛽ Focsec [14 days trial] (PAID SERVICE)
+* 📁 File: **focsec.yml**
+* 🔗 URL: https://focsec.com/
+
+> [!NOTE]
+> 💼 https://focsec.com/login
+> - 3k daily requests, Lite($29)
+> - 1k daily requests, Basic ($49)
+> - 25k daily requests, Plus ($89)
+> - 1M daily requests, Enterprise.
+
+> [!WARNING]
+> This is a **PAID SERVICE**, require starting from **$29 monthly subscription** for using **IP-security** feature. First plan it's **$29** __(Lite)__.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://api.focsec.com/v1/ip/{IP}"
+# Headers in case is necessary.
+#
+# Set to: 'headers: []' to disable.
+headers:
+    'Authorization': '{KEY}'
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "is_vpn"
+    - "is_proxy"
+    - "is_tor"
+    - "is_datacenter"
+    # Type to determine.
+    type: boolean
+```
+
 # ⛽ FreeIPAPI
 * 📁 File: **freeipapi.yml**
 * 🔗 URL: https://freeipapi.com/
@@ -400,6 +440,27 @@ values:
     - "is_vpn"
     - "is_abuser"
     - "is_bogon" # Read more about this in https://ipgeolocation.io/blog/bogon-ip-addresses
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ IP-Check
+* 📁 File: **ip-check.yml**
+* 🔗 URL: https://ip-check.net/how-to-use-apis.php
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "HTML"
+# URL.
+url: "https://ip-check.net/api/proxy-detect.php?ip={IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields: []
     # Type to determine.
     type: boolean
 ```
