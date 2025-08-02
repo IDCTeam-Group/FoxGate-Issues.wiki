@@ -621,7 +621,10 @@ values:
     - "vpn"
     - "tor"
     - "bot_status"
+    - "is_crawler"
     - "recent_abuse"
+    - "active_vpn"
+    - "active_tor"
     # Type to determine.
     type: boolean
     # Conditions to flag.
