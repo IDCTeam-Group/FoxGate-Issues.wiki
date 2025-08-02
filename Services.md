@@ -624,6 +624,22 @@ values:
     - "recent_abuse"
     # Type to determine.
     type: boolean
+    # Conditions to flag.
+    # Useful in case you need this for an API with score level or conditions based.
+    conditions:
+        # Bypass
+        # Conditions to make player doesn't get detected for this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        bypass:
+            '1':
+            - "{fraud_score}<=30"
+            - "{mobile}=true"
+        # Flag
+        # Conditions to make flag player in this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        flag:
+            '1':
+            - "{fraud_score}>=88"
 ```
 
 # ⛽ IPQuery
