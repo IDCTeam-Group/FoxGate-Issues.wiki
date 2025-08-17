@@ -1,11 +1,11 @@
-### Trusted links for bought this plugin:
+### 🔗 Trusted links for bought this plugin.
 - [BuiltByBit](https://builtbybit.com/resources/61530)
 - [Polymart](https://polymart.org/resource/7327/)
 - [SpigotMC](https://www.spigotmc.org/resources/123563/)
 
 Avoid being scammed by purchasing the plugin from sites outside the submitted listing!
 
-### Alternative links for discord server:
+### 🔗 Alternative links for discord server.
 
 - **Zowi's Central**: https://discord.zowi.gay/
 - **I.D.C.Team**: https://discord.idcteam.xyz/
