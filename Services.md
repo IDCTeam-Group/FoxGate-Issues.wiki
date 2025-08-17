@@ -50,6 +50,57 @@ values:
     type: boolean
 ```
 
+# ⛽ AbuseIPDB
+* 📁 File: **abuseipdb.yml**
+* 🔗 URL: https://www.abuseipdb.com/
+
+> [!NOTE]
+> 💼 https://www.abuseipdb.com/login
+> - 1.000 daily requests, free account.
+> - 10k daily requests, "Basic" plan.
+> - 50k daily requests, "Premium" plan.
+> - "CUSTOM" daily requests, "Enterprise" plan.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Headers in case is necessary.
+#
+# Set to: 'headers: []' to disable.
+headers:
+    'Key': 'YOUR_KEY'
+    'Accept': 'application/json'
+# URL.
+url: "https://api.abuseipdb.com/api/v2/check?ipAddress={IP}"
+# Values to check.
+values:
+    # Fields to check.
+    # "bot_status" and "recent_abuse" can probably detect bots, I added for better detection in
+    # some services of VPN. If you get false flags of this, delete both values and try.
+    fields:
+    - "data.isPublic"
+    - "data.isTor"
+    # Type to determine.
+    type: boolean
+    # Conditions to flag.
+    # Useful in case you need this for an API with score level or conditions based.
+    conditions:
+        # Bypass
+        # Conditions to make player doesn't get detected for this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        bypass:
+            '1':
+            - '{data.isWhitelisted}=true'
+            - '{data.isTor}=false'
+        # Flag
+        # Conditions to make flag player in this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        flag:
+            '1':
+            - "{data.abuseConfidenceScore}>=75"
+```
+
 # ⛽ AntiVPN IO
 * 📁 File: **antivpn-io.yml**
 * 🔗 URL: https://www.antivpn.io/
@@ -724,6 +775,49 @@ values:
     - "security.hosting_facility"
     # Type to determine.
     type: boolean
+```
+
+# ⛽ MerakiStudios
+* 📁 File: **merakistudios.yml**
+* 🔗 URL: https://pav.merakistudios.dev/
+
+> [!NOTE]
+> 💼 https://pav.merakistudios.dev/dashboard
+> - 100 daily requests, no account.
+> - 1k daily requests, free account.
+> - Unlimited requests, premium account.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: "" #"?key=YOUR_KEY"
+# URL.
+url: "https://pav.merakistudios.dev/api/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    # "bot_status" and "recent_abuse" can probably detect bots, I added for better detection in
+    # some services of VPN. If you get false flags of this, delete both values and try.
+    fields:
+    - "types"
+	# Type to determine.
+	type: ["hosting", "vpn"]
+    # Conditions to flag.
+    # Useful in case you need this for an API with score level or conditions based.
+    conditions:
+        # Bypass
+        # Conditions to make player doesn't get detected for this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        bypass: {}
+        # Flag
+        # Conditions to make flag player in this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        flag:
+            '1':
+            - "{suspiciousLevel}=2"
 ```
 
 # ⛽ MITL
