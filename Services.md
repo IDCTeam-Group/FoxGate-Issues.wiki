@@ -803,8 +803,8 @@ values:
     # some services of VPN. If you get false flags of this, delete both values and try.
     fields:
     - "types"
-	# Type to determine.
-	type: ["hosting", "vpn"]
+    # Type to determine.
+    type: ["hosting", "vpn"]
     # Conditions to flag.
     # Useful in case you need this for an API with score level or conditions based.
     conditions:
