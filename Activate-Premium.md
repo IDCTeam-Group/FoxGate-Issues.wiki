@@ -72,3 +72,23 @@ This key will unlock access to certains features of **FoxGate**, this means, **w
 (Command in `#💾┃commands`)
 
 2. After verification made automatically by **Polymart** bot, DM `@imfoxer` or ask in the `#🛒┃buyer-foxgate` channel to get your license key.
+
+# ✨ You already has a key?
+To use the key, go to `/plugins/FoxGate/config.yml` and complete the first field, it's like the next:
+```yaml
+# 🔑 Activate your FoxGate plugin in case you bought Premium.
+# - For enable some essentials features, like auto-updating in
+#   premium .jar, auto-updating and download our known asn list,
+#   and other stuffs, you need put a valid key.
+#  
+# 📚 Note: The plugin still can works without a key, but it's
+# extremely essentials put one for unlock every feature of the
+# plugin.
+#  
+# 💼 WARNING! To get a key, you need to join to our discord server
+# and verify, after that, DM to 'Zowi' for a key. If you share your
+# key, your key will be deleted and your license terminated. In case
+# was an error and your key was leaked, you can ask for reset.
+key: ''
+```
+After that, If you has the **Premium jar**, do `/fg reload` for reload the plugin without restart server; otherwise, If you already bought the plugin but has **Free jar**, to change to **Premium** edition, restart your server to make effect and leave the auto-updater in download the **Premium jar** for you.
