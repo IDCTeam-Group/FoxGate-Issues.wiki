@@ -13,7 +13,7 @@ Avoid being scammed by purchasing the plugin from sites outside the submitted li
 
 # 🔑 How to verify your purchase?
 If you’ve purchased **FoxGate Premium**, you’ll need to verify your purchase in order to receive your license key.
-This key will unlock access to certains features of **FoxGate**, this means, **will don't block the access totally of the plugin, you can be able to use normally with paid features, but without some featues only**!
+This key will unlock access to certains features of **FoxGate**, this means, **will don't block the access totally of the plugin, you can be able to use normally with paid features, but without some essentials features only**!
 
 ### 🚩 Affected features:
 - Auto-updating plugin in Premium Edition.
