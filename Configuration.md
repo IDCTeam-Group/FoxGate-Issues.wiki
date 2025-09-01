@@ -342,9 +342,9 @@ provider:
 ```
 
 > [!CAUTION]
-> ⚠️ **Alternative:** You can put `ZC` to download the database from [Zowi Central](https://central.zowi.gay/).
-> However, this method may be unstable and slower on certain hosts.
-> **We strongly recommend using an IPInfo token instead**, use it like **main provider** `(put in 'use' field the value 'IPInfo')` or add it to fallback for load it in case `ZC` it's down/unstable.
+> ⚠️ **Alternative:** You can put `ZC` to download the database from [Zowi Central](https://central.zowi.gay/) .
+> However, this method uses **Cloudflare R2**, where can has some issues about some countries in case it's denied/blocked `(you can manually whitelist to 'cdn.zowi.gay')`.
+> **We strongly recommend using an IPInfo token instead**, use it like **main provider** `(put in 'use' field the value 'IPInfo')` or add it to fallback for load it in case `ZC` it's blocked by your ISP or something goes wrong.
 
 ## 🧰 How can I whitelist or blacklist an ISP?
 You can whitelist (bypass) or blacklist a specific **Internet Service Provider** (ISP) based on its name or IP address.
