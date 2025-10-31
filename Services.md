@@ -146,6 +146,9 @@ values:
 > 💼 https://www.antivpn.net/account/
 > - 10k requests, free account.
 > - 1M-10M requests, paid account.
+>
+> Removed since `1.1.6`/`1.0.6` _(9/10/2025)_
+> "Service unavailable: The service it's down and doesn't seems to be working now."
 ```yaml
 # Enable this service?
 enabled: false
@@ -641,6 +644,41 @@ values:
     type: boolean
 ```
 
+# ⛽ IPLocate
+* 📁 File: **iplocate.yml**
+* 🔗 URL: https://www.iplocate.io/
+
+> [!NOTE]
+> 💼 https://www.iplocate.io/account
+> - 50 daily requests, no account.
+> - 1k daily requests, free account.
+> - 100k-5m requests, paid account.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: "" #"?apikey=YOUR_KEY"
+# URL.
+url: "https://iplocate.io/api/lookup/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    # "bot_status" and "recent_abuse" can probably detect bots, I added for better detection in
+    # some services of VPN. If you get false flags of this, delete both values and try.
+    fields:
+    - "privacy.is_abuser"
+    - "privacy.is_hosting"
+    - "privacy.is_icloud_relay"
+    - "privacy.is_proxy"
+    - "privacy.is_tor"
+    - "privacy.is_vpn"
+    # Type to determine.
+    type: boolean
+```
+
 # ⛽ IPQualityScore
 * 📁 File: **ipqualityscore.yml**
 * 🔗 URL: https://www.ipqualityscore.com/
@@ -777,6 +815,34 @@ values:
     type: boolean
 ```
 
+# ⛽ IsProxyIP
+* 📁 File: **isproxyip.yml**
+* 🔗 URL: https://isproxyip.com/
+
+> [!NOTE]
+> 💼 https://isproxyip.com/member
+> - Too expensive for say all: https://isproxyip.com/pricing
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://api.isproxyip.com/v1/check.php?key={KEY}&ip={IP}&format=json"
+# Values to check.
+values:
+    # Fields to check.
+    # "bot_status" and "recent_abuse" can probably detect bots, I added for better detection in
+    # some services of VPN. If you get false flags of this, delete both values and try.
+    fields:
+    - "proxy"
+    # Type to determine.
+    type: boolean
+```
+
 # ⛽ MerakiStudios
 * 📁 File: **merakistudios.yml**
 * 🔗 URL: https://pav.merakistudios.dev/
@@ -848,6 +914,9 @@ values:
 
 > [!NOTE]
 > - Unlimited requests, no key.
+>
+> Removed since `1.1.6`/`1.0.6` _(9/10/2025)_
+> "Service unavailable: The service it's down and doesn't seems to be working now."
 ```yaml
 # Enable this service?
 enabled: true
@@ -1047,6 +1116,9 @@ values:
 > [!NOTE]
 > 💼 https://vpn-api.xyz/dashboard
 > - Unlimited requests, no key.
+>
+> Removed since `1.1.6`/`1.0.6` _(9/10/2025)_
+> "Service unavailable: The service it's down and doesn't seems to be working now."
 ```yaml
 # Enable this service?
 enabled: false
