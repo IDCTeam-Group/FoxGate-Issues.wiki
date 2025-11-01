@@ -678,3 +678,17 @@ ASN: AS13335 - Cloudflare, Inc.
 Cloudflare, Inc.
 ```
 4. Put it in the ISP lists for **Bypass** or **Blacklist**.
+
+## 🔍 How to find the Hostname from an IP?
+To find the Hostname of a given IP:
+
+1. Visit: `https://ipinfo.io/{IP}` - Example: `https://ipinfo.io/1.1.1.1`
+2. Look for the `"Hostname"` field. Example:
+```
+Hostname: one.one.one.one
+```
+3. Take the value:
+```
+one.one.one.one
+```
+4. Put it in the Hostnames lists for **Bypass** or **Blacklist** (supports Regex wildcard).
