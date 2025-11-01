@@ -247,15 +247,15 @@ values:
 
 # 2. How to configure ISP Provider Detection (Lite ASN Module)
 > [!WARNING]
-> ⚠️ This system **requires a working connection** to **IPInfo** or **Zowi Central**. If the file is missing or cannot be downloaded, ISP checks will stop occuring.
+> ⚠️ This system **requires a working connection** to **IPInfo**, **IPLocate** or **Zowi Central**. If the file is missing or cannot be downloaded, ISP checks will stop occuring.
 
-**FoxGate** offers a **Lite version** of `ISP/ASN-based` blocking powered by data from **IPInfo** or **Zowi Central**. This feature lets you allow or deny player connections based on their `Internet Service Provider (ISP)`. This feature uses a periodically downloaded database `(from IPInfo or Zowi Central)` to identify the ISP of an IP address. Based on that data, **FoxGate** can block or bypass detections for specific ISPs.
+**FoxGate** offers a **Lite version** of `ISP/ASN-based` blocking powered by data from **IPInfo**, **IPLocate** or **Zowi Central**. This feature lets you allow or deny player connections based on their `Internet Service Provider (ISP)`. This feature uses a periodically downloaded database `(from IPInfo, IPLocate or Zowi Central)` to identify the ISP of an IP address. Based on that data, **FoxGate** can block or bypass detections for specific ISPs.
 
 > [!NOTE]
 > 🔒 For a more powerful, accurate, and quick solution, we recommend upgrading to **Premium Edition**, which supports **MaxMind DB**.
 
 ## 💼 How to setup it?
-1. To enable ISP detection, you first need an **API token from IPInfo**. Create a free account here:
+1. To enable ISP detection, you first need an **API token from IPInfo** (exists too **IPLocate**, but in this time, it's better **IPInfo**). Create a free account here:
 
 🔗 [IPInfo: Sign Up](https://ipinfo.io/login)
 
@@ -276,6 +276,11 @@ Find **the API Token** section and copy your token:
 
 Go to path 📁 `/plugins/FoxGate/modules/ispfilter.yml`, and paste the copied token into your config file under the `IPInfo` section like so:
 ```yaml
+# 🔗 Select the site for downloading the file.
+# - Use your favorite provider for downloading the
+#   database 'for ISP Module'. Follow and see the
+#   instructions of every provider in case it's
+#   required.
 provider:
     
     #  
@@ -284,12 +289,13 @@ provider:
     #     you don't need this feature.
     #  
     #  💼 ZC (Zowi's Central)
+    #  🧩 ZCL (IPLocate alternative)
     #     Download the database from 'Zowi Central', this
     #     option could be unstable sometimes, for their
     #     web-hosting. The database it's updated every 12
     #     hours automatically.
     #     ⭐ Recommended in case it's first setup or you
-    #       reached ratelimit from 'IP-Info'.
+    #       reached ratelimit from 'IPInfo'.
     #     🔗 https://central.zowi.gay/
     #  
     #  💼 IPInfo
@@ -299,6 +305,14 @@ provider:
     #     ⭐ Recommended in case you want stability and
     #       has a key.
     #     🔗 https://ipinfo.io/
+    #  
+    #  💼 IPLocate
+    #     Download the database from IPLocate, this is
+    #     the alternative provider, which offers other type
+    #     of the database. A key it's required for this.
+    #     ⭐ Recommended in case you want alternative and
+    #       has a key.
+    #     🔗 https://iplocate.io/
     #  
     #  💼 Custom
     #     You can make your own hosting for downloading the
@@ -310,6 +324,7 @@ provider:
     #        - Needs to follow IPInfo format.
     #        - Needs to return file size in header (avoid issues).
     #        - Needs to be HTTPS always.
+    #        - Needs to return status 200.
     #  
     # If you has questions about this selection, please,
     # join to our discord server.
@@ -319,6 +334,8 @@ provider:
     # 🚩 Fallback API in case the primary fails.
     fallback:
     - IPInfo
+    - ZCL
+    - IPLocate
     
     # Configuration in case it's being using IPInfo.
     # 🔗 https://ipinfo.io/
@@ -331,7 +348,16 @@ provider:
         #  
         # 💼 GitHub:
         # https://github.com/IDCTeam-Group/FoxGate-Issues/wiki/Configuration#-how-to-setup-it
-        key: '{PUT YOUR TOKEN OF IPINFO HERE}'
+        key: ''
+    
+    # Configuration in case it's being using IPLocate.
+    # 🔗 https://iplocate.io/
+    iplocate:
+        
+        # 🔑 Enter here your key of IPLocate.
+        # - Insert your key from IPLocate (https://iplocate.io/) in case you
+        #   don't want to use IPInfo for the database.
+        key: ''
     
     # Configuration in case you're sure to use one Custom.
     # 📚 Note: Follow the requeriments from the description.
@@ -344,7 +370,7 @@ provider:
 > [!CAUTION]
 > ⚠️ **Alternative:** You can put `ZC` to download the database from [Zowi Central](https://central.zowi.gay/) .
 > However, this method uses **Cloudflare R2**, where can has some issues about some countries in case it's denied/blocked `(you can manually whitelist to 'cdn.zowi.gay')`.
-> **We strongly recommend using an IPInfo token instead**, use it like **main provider** `(put in 'use' field the value 'IPInfo')` or add it to fallback for load it in case `ZC` it's blocked by your ISP or something goes wrong.
+> **We strongly recommend using an IPInfo token instead**, use it like **main provider** `(put in 'use' field the value 'IPInfo')` or add it to fallback for load it in case `ZC` it's blocked by your ISP or something goes wrong. Exists now **IPLocate**, too but isn't totally recommended and tested, also, too requires key.
 
 ## 🧰 How can I whitelist or blacklist an ISP?
 You can whitelist (bypass) or blacklist a specific **Internet Service Provider** (ISP) based on its name or IP address.
@@ -352,155 +378,291 @@ You can whitelist (bypass) or blacklist a specific **Internet Service Provider**
 ### ➡ Bypass
 Allow specific ISPs to bypass VPN detections by adding them to the list:
 ```yaml
-     # Bypass detections of FoxGate.
-     bypass:
-        # Add the list of ISP name allowed for bypass detections
-        # of VPN in FoxGate. Use the value "[]" to disable, like:
-        #
-        # list: []
-        list: []
-        # - 'Cloudflare, Inc.'
-        # - 'Google LLC'
-        # Blacklist the bypass to this name's.
-        # Works like the configuration of the antivpn system.
-        blacklist-name:
-          - 'ImZowi' # It's me! :3
-        # Blacklist the bypass to this IP's.
-        # Works like the configuration of the antivpn system.
-        blacklist-ip:
-          - '127.0.0.1'
+# Bypass detections of FoxGate.
+bypass:
+    
+    # 🚩 Add the list of ISP(s) allowed for bypass detections
+    # of VPN in FoxGate. Use the value "[]" to disable, like:
+    #  
+    #  list: []
+    #  
+    # 📚 Example of this configuration.
+    #  
+    # list:
+    # - "Cloudflare, Inc."
+    # - "Google LLC"
+    list:
+    - Cloudflare, Inc.
+    # 📁 Works like the option from above, but using hostname.
+    # Use list format to put a hostname or disabling feature.
+    hostnames:
+    - one.one.one.one
+    # 👤 Blacklist the bypass to these name's.
+    blacklist_name:
+    - ImZowi
+    - ImLowiii
+    - SirSpaceness
+    # 👤 Blacklist the bypass to these IP's.
+    blacklist_ip:
+    - 127.0.0.1
 ```
 
 Put the **ISP** of an IP in the `list`. For example with the IP `1.1.1.1` (it's `Cloudflare, Inc.`, aka Cloudflare Warp), you can put in:
 ```yaml
-        list:
-        - 'Cloudflare, Inc.'
-        # - 'Google LLC'
+    # 🚩 Add the list of ISP(s) allowed for bypass detections
+    # of VPN in FoxGate. Use the value "[]" to disable, like:
+    #  
+    #  list: []
+    #  
+    # 📚 Example of this configuration.
+    #  
+    # list:
+    # - "Cloudflare, Inc."
+    # - "Google LLC"
+    list:
+    - Google LLC
+    - 'Cloudflare, Inc.'
+    # 📁 Works like the option from above, but using hostname.
+    # Use list format to put a hostname or disabling feature.
+    hostnames:
+    - one.one.one.one
 ```
 
 If you don't want to whitelist the connections from a **user** or **IP**, you can use the options `blacklist-name` or `blacklist-ip` to prevent certain users or IP's from bypassing getting blocked.
 ```yaml
-        # Blacklist the bypass to this name's.
-        # Works like the configuration of the antivpn system.
-        blacklist-name:
-          - 'ImZowi'
-          - 'ImLowiii'
-          - 'SirSpaceness'
-          - '...'
-        # Blacklist the bypass to this IP's.
-        # Works like the configuration of the antivpn system.
-        blacklist-ip:
-          - '127.0.0.1'
-          - '1.0.0.1'
-          - '...'
+    # 👤 Blacklist the bypass to these name's.
+    blacklist_name:
+    - ImZowi
+    - ImLowiii
+    - SirSpaceness
+    - '...'
+    # 👤 Blacklist the bypass to these IP's.
+    blacklist_ip:
+    - 127.0.0.1
+    - '...'
 ```
 
 ### ➡ Blocker
 Instead of allowing certain ISPs to bypass detection, you can use the **Blocker system** to block or allow players entirely **based on their ISP**, before even checking if their IP is from a VPN/Proxy. This feature works like a **whitelist** `(allow the access to the ISPs listed)` and **blacklist** `(block the access to the ISPs listed)`.
 ```yaml
-     # Whitelist/blacklist connections from X ISPs.
-     # The player is blocked from joining but the IP doesn't get verified!
-     blocker:
-        # Define the type of usage to this list.
-        # 'whitelist': Allow the access to certain ISPs.
-        # 'blacklist': Deny the access in certain ISPs.
-        type: 'blacklist'
-        # Add the list of ISP names for block/allow connections
-        # to the server. Use the value "[]" to disable, like:
-        #
-        # list: []
-        list:
-        - 'InMotion Hosting, Inc.'
-        - 'root SA'
-        - 'Datacamp Limited'
-        - 'M247 Europe SRL'
-        - 'Sentris Network LLC'
-        - 'Total Server Solutions L.L.C.'
-        - 'Performive LLC'
-        - 'Todas LAS Redes SA'
-        - 'Hostingforex S.A'
-        - 'LeaseWeb Netherlands B.V.'
-        - 'EGIHosting'
-        - 'IP- Accelerated IT Services GmbH'
-        # Add the connections to the database for prevent joining
-        # in X amount of type? This is useful if you want deny
-        # connections of bots in certain countries.
-        #
-        # "The player is blocked from joining but the IP doesn't get verified!"
-        # In this case, the plugin add the player to the database like
-        # "Blocked", but doesn't save services detected, because the player
-        # isn't scanned for VPN/Proxy.
-        database:
-            # Enable this feature?
-            enable: true
-            # Determine here the time to add the player to
-            # the database in case their ISP isn't allowed to
-            # join in hours.
-            time: 2
-        # Message to return when a player isn't from a ISP that isn't allowed
-        # to join, this is useful for kick the player fast without commands. You can
-        # use the placeholders: %PLAYER%, %IP%, %UUID% and %ISP%.
-        kick: "<red>You have been disconnected by FoxGate:\n<white>Your ISP isn't allowed from joining! (%ISP%)\n\n<gray>This is an error? <white>Join to our discord server.\n<aqua><underlined>discord.idcteam.xyz"
-        # Notification when a player is kicked. You can suppress this with only
-        # leave in blank.
-        notify: '{prefix} <aqua>{player} <gray>has been removed for joining in blacklisted ISP: <aqua>{ISP}</aqua>! <green>({IP})'
-        # Whitelist the detection to this name's.
-        # Works like the configuration of the antivpn system.
-        whitelist-name:
-          - 'ImZowi' # It's me! :3
-        # Whitelist the detection to this IP's.
-        # Works like the configuration of the antivpn system.
-        whitelist-ip:
-          - '127.0.0.1'
-        # Actions to make when is detected.
-        # - Use this to kick with the plugin instantly:
-        #
-        # - 'kick'
-        #
-        #   Or add your custom command. Disable this feature
-        #   with only adding 'actions: {}'.
-        actions:
-          - 'kick'
-        # Change here the status name in the command '/foxgate status'
-        # to show when a player is detected in the database has been blocked
-        # for their ISP. This is in the case, the player was blocked
-        # for the option 'database' enabled.
-        status: '<gold>Blocked by their ISP.'
+# Whitelist/blacklist connections from X ISPs.
+# The player is blocked from joining but the IP doesn't get verified!
+blocker:
+    
+    # 🧰 Define the type of usage to this list.
+    # - 'whitelist': Allow the access to certain ISPs.
+    # - 'blacklist': Deny the access in certain ISPs.
+    type: blacklist
+    
+    # 📁 Add the list of ISP names for block/allow connections
+    # to the server. Use the value "[]" to disable, like:
+    #  
+    #  list: []
+    list:
+    - InMotion Hosting, Inc.
+    - root SA
+    - Datacamp Limited
+    - M247 Europe SRL
+    - Sentris Network LLC
+    - Total Server Solutions L.L.C.
+    - Performive LLC
+    - Todas LAS Redes SA
+    - Hostingforex S.A
+    - LeaseWeb Netherlands B.V.
+    - EGIHosting
+    - IP- Accelerated IT Services GmbH
+    - WorldStream B.V.
+    - Packet Host, Inc.
+    - OVH SAS
+    - IONOS SE
+    - Microsoft Corporation
+    - Google LLC
+    - Crown Castle Fiber LLC
+    - Church of Cyberology
+    - ReliableSite.Net LLC
+    - Layer7 Networks GmbH
+    - Go Host Ltd
+    - GTHost
+    - Flyservers S.A.
+    - Censys, Inc.
+    - Private Layer INC
+    - Netiface
+    - MAXKO d.o.o.
+    - DigitalOcean, LLC
+    - UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED
+    - Pfcloud UG
+    - ALEXHOST SRL
+    - HostPapa
+    - IP Volume inc
+    - UNMANAGED LTD
+    - The Constant Company, LLC
+    - Akamai Connected Cloud
+    - Tamatiya EOOD
+    # 📁 Works like the option from above, but using hostname.
+    # Use list format to put a hostname or disabling feature.
+    hostnames:
+    - 23-94-28-163-host.colocrossing.com
+    
+    # ✨ Download known malicious Hostname's list.
+    # - Uses Zowi's Central for download a list of known
+    #   malicious Hostname's for blocking, available for
+    #   everyone that uses our plugin.
+    #  
+    # 📚 Note: You can report for add a malicious or removing
+    # a false flagged hostname. Some Hostnames blocked in this
+    # feature, are for bad reputation or for providing
+    # hosting/VPN/Tor.
+    known:
+        
+        # 🚩 Enable this feature?
+        enable: true
+        # ⌛ Time (in hours) to scanning for downloading new
+        # information about known Hostname's list.
+        # - People can help in report known malicious Hostname's and
+        #   save in a list, which everyone with the plugin can
+        #   download and prevent more VPN's, Bot's, and others stuff.
+        #  
+        #   ➡ Use 'DISABLE' for disable the update.
+        time: '8'
+        
+        # 🧰 External provider.
+        # - Use this option in case you want use another external
+        #   list of Hostnames. The plugin tries to handle it and update
+        #   it.
+        #   ⚠ Requeriments:
+        #     - Needs to be a JSON(5) format.
+        #     - Needs to be HTTPS always.
+        #     - Needs to return file size in header (avoid issues, If isn't raw).
+        #     - Needs to return status 200.
+        #     - Needs to be a dowloadable file in output (If isn't raw).
+        #     - Needs to be a array-json format only.
+        #  
+        # 📚 Note: Supports JSON5, but requires to be a JSON format,
+        # without a JSON5 feature (plugin uses Gson for load and cache).
+        # ➡ https://discord.zowi.gay/
+        provider:
+            
+            # 📁 Enable this feature?
+            #  
+            # ⚠ Warning: FoxGate will try to remove important data from the
+            # headers while using this option for prevent malicious actors,
+            # it's always recommended use original provider. USE THIS AT YOUR
+            # RISK WHILE USING THIS IN UNTRUSTED SOURCES!
+            enabled: false
+            # 🔗 URL to get the downloadable/raw file.
+            # - Follow all requeriments attached above first
+            #   for enabling provider. Leaving this empty will
+            #   make the feature non-functional.
+            url: ''
+        
+        # 💼 Exclude Hostnames from the known list in case one
+        # give's false flags to you. Normally the list are
+        # attached like:
+        #  
+        #  - one.one.one.one
+        #  - *0xem.ma ('123.oxem.ma', '125.oxem.ma', ...)
+        #  
+        # 📚 Note: You can request for removing in case it's
+        # a false flag.
+        excluded: [
+            ]
+    
+    # 🧩 Add the connections to the database for prevent joining
+    # in X amount of time? This is useful if you want deny
+    # connections of bots in certain ISPs.
+    #  
+    # "The player is blocked from joining but the IP doesn't get checked!"
+    # In this case, FoxGate add's the player to the database like it's
+    # "Blocked", but doesn't save services detected, because the player
+    # isn't scanned for VPN/Proxy.
+    database:
+        # Enable this feature?
+        enable: true
+        # Time (in hours) to store user in database.
+        time: 2
+    # 👤 Whitelist the detection to this name's.
+    whitelist_name:
+    - ImZowi
+    - ImLowiii
+    # 👤 Whitelist the detection to this IP's.
+    whitelist_ip:
+    - 127.0.0.1
+    
+    # 🚩 Actions to make when is detected.
+    # - Use this to kick with the plugin instantly:
+    #     - 'kick'
+    # - Or add your custom command:
+    #     - 'ipban {IP} The ISP (Internet Service Provider) is currently banned.'
+    #  
+    # Disable this feature by leaving the list empty.
+    actions:
+    - kick
 ```
 
 The `list` field contains the **ISP** of the IP like with `1.1.1.1` (it's `Cloudflare, Inc.`, aka Cloudflare Warp), so you could add it to the list:
 ```yaml
-        list:
-        - 'InMotion Hosting, Inc.'
-        - 'root SA'
-        - 'Datacamp Limited'
-        - 'M247 Europe SRL'
-        - 'Sentris Network LLC'
-        - 'Total Server Solutions L.L.C.'
-        - 'Performive LLC'
-        - 'Todas LAS Redes SA'
-        - 'Hostingforex S.A'
-        - 'LeaseWeb Netherlands B.V.'
-        - 'EGIHosting'
-        - 'IP- Accelerated IT Services GmbH'
-        - 'Cloudflare, Inc.'
+    # 📁 Add the list of ISP names for block/allow connections
+    # to the server. Use the value "[]" to disable, like:
+    #  
+    #  list: []
+    list:
+    - InMotion Hosting, Inc.
+    - root SA
+    - Datacamp Limited
+    - M247 Europe SRL
+    - Sentris Network LLC
+    - Total Server Solutions L.L.C.
+    - Performive LLC
+    - Todas LAS Redes SA
+    - Hostingforex S.A
+    - LeaseWeb Netherlands B.V.
+    - EGIHosting
+    - IP- Accelerated IT Services GmbH
+    - WorldStream B.V.
+    - Packet Host, Inc.
+    - OVH SAS
+    - IONOS SE
+    - Microsoft Corporation
+    - Google LLC
+    - Crown Castle Fiber LLC
+    - Church of Cyberology
+    - ReliableSite.Net LLC
+    - Layer7 Networks GmbH
+    - Go Host Ltd
+    - GTHost
+    - Flyservers S.A.
+    - Censys, Inc.
+    - Private Layer INC
+    - Netiface
+    - MAXKO d.o.o.
+    - DigitalOcean, LLC
+    - UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED
+    - Pfcloud UG
+    - ALEXHOST SRL
+    - HostPapa
+    - IP Volume inc
+    - UNMANAGED LTD
+    - The Constant Company, LLC
+    - Akamai Connected Cloud
+    - Tamatiya EOOD
+    - 'Cloudflare, Inc.'
+    # 📁 Works like the option from above, but using hostname.
+    # Use list format to put a hostname or disabling feature.
+    hostnames:
+    - 23-94-28-163-host.colocrossing.com
 ```
 
 If you don't want to blacklist the connections from a **user** or **IP**, you can use the options `whitelist-name` or `whitelist-ip` to stop certain users or IP's from getting blocked.
 ```yaml
-        # Whitelist the detection to this name's.
-        # Works like the configuration of the antivpn system.
-        whitelist-name:
-          - 'ImZowi'
-          - 'ImLowiii'
-          - 'SirSpaceness'
-          - '...'
-        # Whitelist the detection to this IP's.
-        # Works like the configuration of the antivpn system.
-        whitelist-ip:
-          - '127.0.0.1'
-          - '1.0.0.1'
-          - '...'
+    # 👤 Whitelist the detection to this name's.
+    whitelist_name:
+    - ImZowi
+    - ImLowiii
+    - '...'
+    # 👤 Whitelist the detection to this IP's.
+    whitelist_ip:
+    - 127.0.0.1
+    - '...'
 ```
 
 ## 🔍 How to find the ISP from an IP?
