@@ -42,7 +42,7 @@ model: JSON
 # - Option for add more VLs to reach the maxFlags
 #   in each services. Useful if you trust in a service
 #   and want make it count more VLs.
-vls: '2'
+vls: '1'
 # 🔗 URL of the API.
 # - This field is important, insert the URL of
 #   the service for response.
@@ -139,6 +139,11 @@ key: ''
 # - JSON
 # - CONTAINS
 model: JSON
+# 🚩 Flags to add when it's detected in this service.
+# - Option for add more VLs to reach the maxFlags
+#   in each services. Useful if you trust in a service
+#   and want make it count more VLs.
+vls: '2'
 # 🔗 URL of the API.
 # - This field is important, insert the URL of
 #   the service for response.
