@@ -16,5 +16,5 @@
 - **/foxgate status <name/IP>:** View information about an **IP registered in the database**. `[🔑 foxav.command.status]`
 - **/foxgate verbose:** Enable/disable verbose output. `[🔑 foxav.command.verbose]`
 - **/foxgate whitelist <add/remove/info/purge> [name/ip] [reason] [time]:** Add, remove, purge or view information about **a user in the white-list**. Useful for **allowing users to bypass the detection**. `[🔑 foxav.command.whitelist]`
-- **/foxgate update:** Update your plugin automatically or the ASN list (in case you bought Premium Edition). `[🔑 foxav.command.update]`
+- **/foxgate update:** Update your plugin automatically, hostnames and ranges; or the ASN list (in case you bought Premium Edition). `[🔑 foxav.command.update]`
 - **/foxgate <dwdebug/tgdebug>:** __`👑 Premium Edition`__ Submit a sample of your DiscordWebhook or TelegramForward configuration for testing. `[🔑 foxav.command.debug]`
