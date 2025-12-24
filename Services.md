@@ -217,6 +217,48 @@ values:
     type: "Y"
 ```
 
+# ⛽ BlockListDE
+* 📁 File: **blocklistde.yml**
+* 🔗 URL: https://lists.blocklist.de/
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "CONTAINS"
+# URL.
+url: "https://lists.blocklist.de/lists/all.txt"
+# Values to check.
+values:
+    # Fields to check.
+    fields: []
+    # Type to determine.
+    type: "{IP}"
+```
+
+# ⛽ CINSscore
+* 📁 File: **cinsscore.yml**
+* 🔗 URL: https://cinsscore.com
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "CONTAINS"
+# URL.
+url: "https://cinsscore.com/list/ci-badguys.txt"
+# Values to check.
+values:
+    # Fields to check.
+    fields: []
+    # Type to determine.
+    type: "{IP}"
+```
+
 # ⛽ Focsec [14 days trial] (PAID SERVICE)
 * 📁 File: **focsec.yml**
 * 🔗 URL: https://focsec.com/
@@ -353,6 +395,27 @@ values:
     - "result"
     # Type to determine.
     type: boolean
+```
+
+# ⛽ GreenSnow
+* 📁 File: **greensnow.yml**
+* 🔗 URL: https://greensnow.com
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "CONTAINS"
+# URL.
+url: "https://blocklist.greensnow.co/greensnow.txt"
+# Values to check.
+values:
+    # Fields to check.
+    fields: []
+    # Type to determine.
+    type: "{IP}"
 ```
 
 # ⛽ GreIP
@@ -843,6 +906,27 @@ values:
     type: boolean
 ```
 
+# ⛽ MarvinMC
+* 📁 File: **marvinmc.yml**
+* 🔗 URL: https://marvinmc.dev
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "HTML"
+# URL.
+url: "https://marvinmc.dev/proxy?ip={IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields: {}
+    # Type to determine.
+    type: "true"
+```
+
 # ⛽ MerakiStudios
 * 📁 File: **merakistudios.yml**
 * 🔗 URL: https://pav.merakistudios.dev/
@@ -1075,6 +1159,27 @@ values:
     - "TOR"
     # Type to determine.
     type: boolean
+```
+
+# ⛽ TCPShield
+* 📁 File: **tcpshield.yml**
+* 🔗 URL: https://tcpshield.com
+
+> [!NOTE]
+> - 20 requests per minute.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "CONTAINS"
+# URL.
+url: "https://tcpshield.com/blocklist.txt"
+# Values to check.
+values:
+    # Fields to check.
+    fields: []
+    # Type to determine.
+    type: "{IP}"
 ```
 
 # ⛽ VPNAPI
