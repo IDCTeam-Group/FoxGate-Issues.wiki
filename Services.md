@@ -453,7 +453,7 @@ values:
 ```
 
 # ⛽ IP2Location
-* 📁 File: **antivpn-net.yml**
+* 📁 File: **ip2location.yml**
 * 🔗 URL: https://ip2location.io/
 
 > [!NOTE]
