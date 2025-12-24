@@ -259,7 +259,7 @@ values:
     type: "{IP}"
 ```
 
-# ⛽ Focsec [14 days trial] (PAID SERVICE)
+# ⛽ Focsec [14 days trial] (Paid Service)
 * 📁 File: **focsec.yml**
 * 🔗 URL: https://focsec.com/
 
