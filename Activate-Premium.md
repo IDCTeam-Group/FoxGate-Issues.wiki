@@ -12,12 +12,7 @@ Avoid being scammed by purchasing the plugin from sites outside the submitted li
 - **Directly**: https://discord.com/invite/FTtVXfj
 
 # 🔑 How to verify your purchase?
-If you’ve purchased **FoxGate Premium**, you’ll need to verify your purchase in order to receive your license key.
-This key will unlock access to certains features of **FoxGate**, this means, **will don't block the access totally of the plugin, you can be able to use normally with paid features, but without some essentials features only**!
-
-### 🚩 Affected features:
-- Auto-updating plugin in Premium Edition.
-- Access to our known asn list. (Normal and Extended)
+If you’ve purchased **FoxGate Plus** `(formerly, Premium)`, you’ll need to verify your purchase in order to receive your license key.
 
 ➡ You can verify your purchase through the platform where you bought the plugin:
 
@@ -49,7 +44,7 @@ This key will unlock access to certains features of **FoxGate**, this means, **w
 ```
 (Command in `#💾┃commands`)
 
-2. After verification made automatically by **BuiltByBit** bot, DM `@imfoxer` or ask in the `#🛒┃buyer-foxgate` channel to get your license key.
+2. After verification made automatically by **BuiltByBit** bot, DM `@imfoxer` or ask in the `#🛒┃cust-foxgate` channel to get your license key.
 
 ## 🟢 Polymart
 👉 [View Product on Polymart](https://polymart.org/product/7327/foxgate-antivpn-premium/)
@@ -71,14 +66,14 @@ This key will unlock access to certains features of **FoxGate**, this means, **w
 ```
 (Command in `#💾┃commands`)
 
-2. After verification made automatically by **Polymart** bot, DM `@imfoxer` or ask in the `#🛒┃buyer-foxgate` channel to get your license key.
+2. After verification made automatically by **Polymart** bot, DM `@imfoxer` or ask in the `#🛒┃cust-foxgate` channel to get your license key.
 
-# ✨ You already has a key?
+# ✨ Do you already has a key?
 To use the key, go to `/plugins/FoxGate/config.yml` and complete the first field, it's like the next:
 ```yaml
-# 🔑 Activate your FoxGate plugin in case you bought Premium.
+# 🔑 Activate your FoxGate plugin in case you bought PLus.
 # - For enable some essentials features, like auto-updating in
-#   premium .jar, auto-updating and download our known asn list,
+#   plus .jar, auto-updating and download our known asn list,
 #   and other stuffs, you need put a valid key.
 #  
 # 📚 Note: The plugin still can works without a key, but it's
@@ -91,4 +86,6 @@ To use the key, go to `/plugins/FoxGate/config.yml` and complete the first field
 # was an error and your key was leaked, you can ask for reset.
 key: ''
 ```
-After that, If you has the **Premium jar**, do `/fg reload` for reload the plugin without restart server; otherwise, If you already bought the plugin but has **Free jar**, to change to **Premium** edition, restart your server to make effect and leave the auto-updater in download the **Premium jar** for you.
+After that, a restart it's required for apply changes.
+> [!NOTE]
+> If you already bought the plugin but has **Free jar**, to change to **Plus** edition, put the key and do `/fg reload`, restart your server to make effect and leave the auto-updater in download the **Plus jar** for you; or use the command `/fg update plugin` and restart the server for just doing one restart.
