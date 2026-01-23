@@ -111,7 +111,7 @@ values:
         #   be flagged (detected). Useful for detecting based on high
         #   risk/fraud score, known abuse, etc.
         #  
-        # 📚 Note: Disable this condition with 'bypass: {}'.
+        # 📚 Note: Disable this condition with 'flag: {}'.
         flag: {
             }
 ```
