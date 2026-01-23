@@ -259,6 +259,29 @@ values:
     type: "{IP}"
 ```
 
+
+# ⛽ FastAsFuck
+* 📁 File: **fastasfuck.yml**
+* 🔗 URL: https://fastasfuck.net
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# URL.
+url: "https://api.fastasfuck.net/vpn/check/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "isVPN"
+    # Type to determine.
+    type: boolean
+```
+
 # ⛽ Focsec [14 days trial] (Paid Service)
 * 📁 File: **focsec.yml**
 * 🔗 URL: https://focsec.com/
@@ -976,6 +999,9 @@ values:
 
 > [!NOTE]
 > - Unlimited requests, no key.
+>
+> Removed since `1.1.9`/`1.0.7` _(23/01/2026)_
+> "Service unavailable: The service it's down and doesn't seems to be working now."
 ```yaml
 # Enable this service?
 enabled: true
@@ -999,8 +1025,8 @@ values:
 > [!NOTE]
 > - Unlimited requests, no key.
 >
-> Removed since `1.1.6`/`1.0.6` _(9/10/2025)_
-> "Service unavailable: The service it's down and doesn't seems to be working now."
+> Readded since `1.1.9`/`1.0.7` _(23/01/2026)_
+> "Service available again: The service was down before and now seems to be working again."
 ```yaml
 # Enable this service?
 enabled: true
@@ -1014,6 +1040,59 @@ values:
     fields:
     - "proxy"
     - "vpn"
+    - "hosting"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ NoProxy (Paid Service)
+* 📁 File: **noproxy.yml**
+* 🔗 URL: https://www.okaeri.cloud/services/noproxy
+
+> [!NOTE]
+> 💼 https://console.okaeri.cloud/
+
+> [!WARNING]
+This is a **PAID SERVICE**, require minimum from `5 PLN` monthly subscription for having requests. Every `5 PLN`, will gives `5k` more of requests.
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://api.noproxy.okaeri.cloud/v1/{IP}"
+# Headers in case is necessary.
+#
+# Set to: 'headers: []' to disable.
+headers:
+    'Authorization': '{KEY}'
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "risks.proxy"
+    - "risks.asn"
+    - "risks.provider"
+    - "risks.abuser"
+    - "suggestions.block"
+     # Conditions to flag.
+    # Useful in case you need this for an API with score level or conditions based.
+    conditions:
+        # Bypass
+        # Conditions to make player doesn't get detected for this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        bypass: {}
+        # Flag
+        # Conditions to make flag player in this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        flag:
+            '1':
+            - "{score.noproxy}>=75"
+            '2':
+            - "{score.abuseipdb}>=75"
     # Type to determine.
     type: boolean
 ```
