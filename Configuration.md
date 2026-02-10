@@ -710,6 +710,61 @@ The `list` field contains the **ISP** of the IP like with `1.1.1.1` (it's `Cloud
     - The Constant Company, LLC
     - Akamai Connected Cloud
     - Tamatiya EOOD
+    - TECHOFF SRV LIMITED
+    - tzulo, inc.
+    - Zenlayer Inc
+    - ONYPHE SAS
+    - Colocation America Corporation
+    - UK-2 Limited
+    - Proton AG
+    - LogicWeb Inc.
+    - Internet Utilities Europe and Asia Limited
+    - Clouvider
+    - DMIT Cloud Services
+    - LIBERTY NETWORKS DE COLOMBIA S.A.S
+    - VpsQuan L.L.C.
+    - FirstDigital Communications, LLC
+    - Respina Networks & Beyond PJSC
+    - Media Commerce Partners S.A
+    - PT Aplikanusa Lintasarta
+    - Cloud Services Kazakhstan LLP
+    - Petersburg Internet Network ltd.
+    - Tech Tide Portugal Unipessoal LDA
+    - Danny Nieuwenhuis trading as DedicatedNodes
+    - AirRabbit, LLC
+    - UDomain Web Hosting Company Ltd
+    - Datacenta Hosting Ltd
+    - Baffin Bay Networks AB
+    - Beijing Baidu Netcom Science and Technology Co., Ltd.
+    - Biterika Group LLC
+    - TEAM-HOST AS RU
+    - Chernyshov Aleksandr Aleksandrovich
+    - EANCENTER TELECOM LLC
+    - Ippon Hosting SARL
+    - Unitas Global
+    - InfoObjects Inc.
+    - DataBank Holdings, Ltd.
+    - PlanetHoster
+    - White Sands Hosting
+    - NetEnterprise Inc.
+    - ULTRA ONE
+    - TierPoint, LLC
+    - Synergy Dynamics Ltd
+    - GCI Network Solutions Limited
+    - GHOSTnet GmbH
+    - Atom Hosting SRL
+    - Core-Backbone GmbH
+    - Brongus
+    - Zone Networks Pty Ltd, Managed Hosting Solutions
+    - Suqian Pugongying Network Service Co.,Ltd
+    - DEVCHAND TELESOFT
+    - Naki Host Limited
+    - Medihost Solutions Pty Ltd
+    - Conscia Danmark A/S
+    - PeaceWeb
+    - ASN dedicated to HostUnited network services
+    - Neutral Data Centers Corp.
+    - Cyber Sainik
     - 'Cloudflare, Inc.'
     # 📁 Works like the option from above, but using hostname.
     # Use list format to put a hostname or disabling feature.
