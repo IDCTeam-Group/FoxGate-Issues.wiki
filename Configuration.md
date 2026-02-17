@@ -27,6 +27,16 @@ enabled: true
 # - This is used for '{KEY}' variable in the
 #   headers or URL fields.
 key: ''
+# 🔗 The plugin should output errors though
+#    the console?
+# - Enable this option if you want get output
+#   in case a service give errors in the console.
+#   Useful for debug responses while debugging it's
+#   disabled.
+#
+# 📚 Note: This only works in certain scenearies, like
+# an API returning 'nullable' value or another.
+output_errors: true
 
 # 📚 Model of the response.
 # - Add the model to handle the response of
@@ -128,6 +138,16 @@ enabled: true
 # - This is used for '{KEY}' variable in the
 #   headers or URL fields.
 key: ''
+# 🔗 The plugin should output errors though
+#    the console?
+# - Enable this option if you want get output
+#   in case a service give errors in the console.
+#   Useful for debug responses while debugging it's
+#   disabled.
+#
+# 📚 Note: This only works in certain scenearies, like
+# an API returning 'nullable' value or another.
+output_errors: true
 
 # 📚 Model of the response.
 # - Add the model to handle the response of
@@ -169,7 +189,11 @@ values:
     #   field 'type' will check if the final
     #   response contains that value.
     fields:
-    - malicious
+    - security.vpn
+    - security.proxy
+    - security.hosting
+    - security.residential_proxy
+    - security.tor
     # 🚩 Type to determine.
     # - Determine which value needs to determine
     #   if the connection it's a VPN/Proxy or another,
