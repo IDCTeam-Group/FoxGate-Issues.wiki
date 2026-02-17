@@ -131,6 +131,8 @@ values:
 After creating, you can do `/fg reload` to reload the **configuration file**, **services** and **modules**. To test if it's __works correctly__, check with `/fg verbose` while joining or use `/fg check`, and enable `/fg debug` to view the **output of the API**.
 
 ## 📁 Example with 'Zowi Central'.
+> [!NOTE]
+> This it's an example for older usage of **Zowi's Central**. Now this changes their fields, but, take this like reference.
 ```yaml
 # 🔩 Enable this service?
 enabled: true
@@ -189,11 +191,7 @@ values:
     #   field 'type' will check if the final
     #   response contains that value.
     fields:
-    - security.vpn
-    - security.proxy
-    - security.hosting
-    - security.residential_proxy
-    - security.tor
+    - malicious
     # 🚩 Type to determine.
     # - Determine which value needs to determine
     #   if the connection it's a VPN/Proxy or another,
