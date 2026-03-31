@@ -423,8 +423,8 @@ bypass:
     # list:
     # - "Cloudflare, Inc."
     # - "Google LLC"
-    list:
-    - Cloudflare, Inc.
+    list: [
+        ]
     # 📁 Works like the option from above, but using hostname.
     # Use list format to put a hostname or disabling feature.
     hostnames:
@@ -452,7 +452,6 @@ Put the **ISP** of an IP in the `list`. For example with the IP `1.1.1.1` (it's 
     # - "Cloudflare, Inc."
     # - "Google LLC"
     list:
-    - Google LLC
     - 'Cloudflare, Inc.'
     # 📁 Works like the option from above, but using hostname.
     # Use list format to put a hostname or disabling feature.
@@ -490,6 +489,17 @@ blocker:
     # to the server. Use the value "[]" to disable, like:
     #  
     #  list: []
+    # 📁 Add the list of ISP names for block/allow connections
+    # to the server. Use the value "[]" to disable, like:
+    #
+    #  list: []
+    #
+    # 📚 Note: The latest version contains a list of blocked
+    # ISPs where are used for crawler/portscanner bots; if you
+    # has less than 90 ISPs blocked by default, we recommend
+    # to you reset this configuration for receive latest ISPs.
+    # Otherwise, join to our discord server and ask for latest
+    # blocked ISPs list.
     list:
     - InMotion Hosting, Inc.
     - root SA
@@ -585,6 +595,9 @@ blocker:
     - ASN dedicated to HostUnited network services
     - Neutral Data Centers Corp.
     - Cyber Sainik
+    - Driftnet Ltd
+    - VPSVAULT.HOST LTD
+    - Kraken Network ISP LTD
     # 📁 Works like the option from above, but using hostname.
     # Use list format to put a hostname or disabling feature.
     hostnames:
@@ -692,6 +705,17 @@ The `list` field contains the **ISP** of the IP like with `1.1.1.1` (it's `Cloud
     # to the server. Use the value "[]" to disable, like:
     #  
     #  list: []
+    # 📁 Add the list of ISP names for block/allow connections
+    # to the server. Use the value "[]" to disable, like:
+    #
+    #  list: []
+    #
+    # 📚 Note: The latest version contains a list of blocked
+    # ISPs where are used for crawler/portscanner bots; if you
+    # has less than 90 ISPs blocked by default, we recommend
+    # to you reset this configuration for receive latest ISPs.
+    # Otherwise, join to our discord server and ask for latest
+    # blocked ISPs list.
     list:
     - InMotion Hosting, Inc.
     - root SA
@@ -787,6 +811,9 @@ The `list` field contains the **ISP** of the IP like with `1.1.1.1` (it's `Cloud
     - ASN dedicated to HostUnited network services
     - Neutral Data Centers Corp.
     - Cyber Sainik
+    - Driftnet Ltd
+    - VPSVAULT.HOST LTD
+    - Kraken Network ISP LTD
     - 'Cloudflare, Inc.'
     # 📁 Works like the option from above, but using hostname.
     # Use list format to put a hostname or disabling feature.
