@@ -735,7 +735,6 @@ The `list` field contains the **ISP** of the IP like with `1.1.1.1` (it's `Cloud
     - IONOS SE
     - Microsoft Corporation
     - Google LLC
-    - Crown Castle Fiber LLC
     - Church of Cyberology
     - ReliableSite.Net LLC
     - Layer7 Networks GmbH
