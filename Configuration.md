@@ -519,7 +519,6 @@ blocker:
     - IONOS SE
     - Microsoft Corporation
     - Google LLC
-    - Crown Castle Fiber LLC
     - Church of Cyberology
     - ReliableSite.Net LLC
     - Layer7 Networks GmbH
