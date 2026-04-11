@@ -1,5 +1,5 @@
 # 1. How can I add a custom API in case the plugin doesn't have one in the default list?
-This plugin allows you to create your own API to check for `VPN's`, `Proxy's` and more. To create a custom service, navigate to the `services` folder and create a  `.yml` file where you can paste in the following template.
+This plugin allows you to create your own API to check for `VPNs`, `Proxys` and more. To create a custom service, navigate to the `services` folder and create a  `.yml` file where you can paste in the following template.
 
 
 ## 💼 Template for creating a new service.
@@ -410,7 +410,7 @@ provider:
 > **We strongly recommend using an IPInfo token instead**, use it like **main provider** `(put in 'use' field the value 'IPInfo')` or add it to fallback for load it in case `ZC` it's blocked by your ISP or something goes wrong. Exists now **IPLocate**, too but isn't totally recommended and tested, also, too requires key.
 
 ## 🧰 How can I whitelist or blacklist an ISP?
-You can whitelist (bypass) or blacklist a specific **Internet Service Provider** (ISP), and whitelist/blacklist the bypass/blocked in base on its name or IP address.
+You can whitelist (bypass) or blacklist a specific **Internet Service Provider** (ISP), and whitelist/blacklist the bypass/block in base on its name or IP address.
 
 ### ➡ Bypass
 Allow specific ISPs to bypass VPN detections by adding them to the list:
