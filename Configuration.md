@@ -289,7 +289,7 @@ values:
 **FoxGate** offers a **Lite version** of `ISP/ASN-based` blocking powered by data from **IPInfo**, **IPLocate** or **Zowi Central**. This feature lets you allow or deny player connections based on their `Internet Service Provider (ISP)`. This feature uses a periodically downloaded database `(from IPInfo, IPLocate or Zowi Central)` to identify the ISP of an IP address. Based on that data, **FoxGate** can block or bypass detections for specific ISPs.
 
 > [!NOTE]
-> 🔒 For a more powerful, accurate, and quick solution, we recommend upgrading to **Premium Edition**, which supports **MaxMind DB**.
+> 🔒 For a more powerful, accurate, and quick solution, we recommend upgrading to **FoxGate+**, which supports **MaxMind DB**.
 
 ## 💼 How to setup it?
 1. To enable ISP detection, you first need an **API token from IPInfo** (exists too **IPLocate**, but in this time, it's better **IPInfo**). Create a free account here:
