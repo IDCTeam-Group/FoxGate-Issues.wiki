@@ -155,7 +155,7 @@ output_errors: true
 # - Add the model to handle the response of
 #   the API. Check the response type and set one
 #   correctly for making this works properly.
-#  
+#
 # 📁 Supported values:
 # - HTML
 # - JSON
@@ -169,34 +169,39 @@ vls: '2'
 # 🔗 URL of the API.
 # - This field is important, insert the URL of
 #   the service for response.
-#  
+#
 # 📁 Supported placeholders:
 # - {IP} - Return the player's IP.
 # - {KEY} - Return 'key' field value.
-url: https://central.zowi.gay/check/{IP}
+url: https://api.zowi.gay/{IP}?key={KEY}
 # ⛓ Headers to use.
 # - Set custom headers in case it's required.
 #   The values can be in List or Map.
-#  
+#
 # 📚 Note: Set to '[]' or '{}' to disable.
 headers: {
     }
 
 # 💡 Values to check.
 values:
-    
+
     # 🧩 Fields to check.
     # - Disable the fields to check with using
     #   the value '{}'. If you exclude this value,
     #   field 'type' will check if the final
     #   response contains that value.
     fields:
-    - malicious
+    - security.bogon
+    - security.vpn
+    - security.proxy
+    - security.hosting
+    - security.residential_proxy.detected
+    - security.tor
     # 🚩 Type to determine.
     # - Determine which value needs to determine
     #   if the connection it's a VPN/Proxy or another,
     #   this will check for a String.
-    #  
+    #
     # 📚 Note: Use 'boolean' for check for any boolean
     # boolean, like: 'true'/'false' or '0'/'1'.
     type: boolean
@@ -204,37 +209,37 @@ values:
     # 📚 Custom conditions to determine bypass or detection logic.
     # - These conditions allow advanced control based on fields from the
     #   API response.
-    #  
+    #
     # 📁 Structure:
     # - Each key (e.g. '1', '2', etc.) holds a list of conditions.
     # - Each list works with AND logic (all conditions must match).
     # - Multiple keys result in OR logic (at least one group must match).
-    #  
+    #
     # 🧩 Syntax:
     # - Use {field} to refer to response fields (e.g. {score}).
     # - Supported operators: '=', '!=', '>', '>=', '<', '<='.
     # - Values can be strings (true/false) or numbers.
-    #  
+    #
     # 📚 Note: This feature only works in 'JSON' and 'HTML' type,
     # and for make this works in HTML, always use '{foxgate_check}' for
     # use field (only exists this in HTML).
     conditions:
-        
+
         # 💼 Conditions for Bypass
         # - If any group of conditions here matches, the player will be
         #   ignored (not flagged). Use this for trusted connections like mobile
         #   users or low score in risk/fraud.
-        #  
+        #
         # 📚 Note: Disable this condition with 'bypass: {}'.
         bypass: {
             }
-        
+
         # 🚩 Conditions for Flag.
         # - If any group of conditions here matches, the player will
         #   be flagged (detected). Useful for detecting based on high
         #   risk/fraud score, known abuse, etc.
-        #  
-        # 📚 Note: Disable this condition with 'bypass: {}'.
+        #
+        # 📚 Note: Disable this condition with 'flag: {}'.
         flag: {
             }
 ```
