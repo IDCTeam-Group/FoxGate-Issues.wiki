@@ -556,9 +556,7 @@ blocker:
     - Clouvider
     - DMIT Cloud Services
     - LIBERTY NETWORKS DE COLOMBIA S.A.S
-    - VpsQuan L.L.C.
-    - FirstDigital Communications, LLC
-    - Respina Networks & Beyond PJSC
+    - VpsQuan L.L.C.    - Respina Networks & Beyond PJSC
     - Media Commerce Partners S.A
     - PT Aplikanusa Lintasarta
     - Cloud Services Kazakhstan LLP
@@ -772,7 +770,6 @@ The `list` field contains the **ISP** of the IP like with `1.1.1.1` (it's `Cloud
     - DMIT Cloud Services
     - LIBERTY NETWORKS DE COLOMBIA S.A.S
     - VpsQuan L.L.C.
-    - FirstDigital Communications, LLC
     - Respina Networks & Beyond PJSC
     - Media Commerce Partners S.A
     - PT Aplikanusa Lintasarta
