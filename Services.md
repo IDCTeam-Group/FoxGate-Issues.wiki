@@ -5,19 +5,34 @@ This it's an alternative page to view all real comments for our default services
 * 🔗 URL: https://central.zowi.gay/
 
 > [!NOTE]
-> - Unlimited requests, no key. Based in our ASN List (default and extended) for detecting VPN/Proxy services, being mantained by our buyers and the creator of the plugin.
+> - No key, 150 requests per minute.
+> - Key based, 300 requests per minute (FoxGate+ Non-Extended and Residential Proxy Tools customers).
+> - Key based, 500 requests per minute (FoxGate+ Extended customers).
+> - Key based, pay-as-you-want, where: $1.99/1k-requests (permanent, user receives a key).
+>
+> Based in detection about **ASN**, **Known ranges** and **Residential Proxies providers** (currently: **IPRoyal** and **Proxy-Seller**, soon more).
 ```yaml
 # Enable this service?
 enabled: true
 # Model request to use.
 model: "JSON"
+# VLs to add when a player get detected.
+vls: "2"
+# Insert your key here.
+# Don't delete this field!
+key: ""
 # URL.
-url: "https://central.zowi.gay/check/{IP}"
+url: "https://api.zowi.gay/{IP}?key={KEY}"
 # Values to check.
 values:
     # Fields to check.
     fields:
-    - "malicious"
+    - "security.bogon"
+    - "security.vpn"
+    - "security.proxy"
+    - "security.hosting"
+    - "security.residential_proxy.detected"
+    - "security.tor"
     # Type to determine.
     type: boolean
 ```
