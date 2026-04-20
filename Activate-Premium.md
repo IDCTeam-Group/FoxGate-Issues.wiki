@@ -25,7 +25,7 @@ If you’ve purchased **FoxGate Plus** `(formerly, Premium)`, you’ll need to v
 3. Once verified, you’ll receive your license key.
 
 ### ➡ Option 2
-1. Start a new conversation on SpigotMC with NovaCraft254 → [Click here](https://www.spigotmc.org/conversations/add?to=NovaCraft254).
+1. Start a new conversation on SpigotMC with Zowi → [Click here](https://www.spigotmc.org/conversations/add?to=Zowi).
 2. In the message, include your Discord username/ID.
 3. Once verified, you’ll receive your license key.
 
