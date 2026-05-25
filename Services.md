@@ -116,39 +116,43 @@ values:
             - "{data.abuseConfidenceScore}>=75"
 ```
 
-# ⛽ AntiVPN IO
+# ⛽ AntiVPN IO (Paid Service)
 * 📁 File: **antivpn-io.yml**
 * 🔗 URL: https://www.antivpn.io/
 
 > [!NOTE]
 > 💼 https://dash.antivpn.io/
-> - 15k mothly requests, free account.
-> - 2M-10M monthly requests, paid account.
+
+> [!WARNING]
+This is a PAID SERVICE. Requires plan "Business" with the price of `$29` and you get `2,000,000` requests/month.
 ```yaml
 # Enable this service?
 enabled: false
 # Model request to use.
 model: "JSON"
 # Headers in case is necessary.
-#
-# Set to: 'headers: []' to disable.
-# How to get a key here? Easy, when you
-# create a server, this send you a command,
-# you only need to copy the code (key) and
-# replace 'KEY' for that code. REMOVE
-# THE COMMAND NAME AND / WHEN YOU COPY!
-#
-# Example value:
-# 'Bearer XXXXXXXX'
 headers:
-    'Authorization': 'Bearer KEY'
+    Authorization: 'Bearer av_live_{KEY}'
 # URL.
-url: "https://connection.antivpn.io/api/check?ip={IP}"
+url: "https://api.antivpn.io/v2/check?ip={IP}"
 # Values to check.
 values:
     # Fields to check.
     fields:
-    - "VPN"
+    - "proxy"
+    # Conditions to flag.
+    # Useful in case you need this for an API with score level or conditions based.
+    conditions:
+        # Bypass
+        # Conditions to make player doesn't get detected for this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        bypass: {}
+        # Flag
+        # Conditions to make flag player in this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        flag:
+            '1':
+            - '{risk_score}>=70'
     # Type to determine.
     type: boolean
 ```
@@ -1362,6 +1366,28 @@ values:
     # Fields to check.
     fields:
     - "host-ip"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ ZombieBot
+* 📁 File: **zombiebot.yml**
+* 🔗 URL: https://vpnblocker.net/
+
+> [!NOTE]
+> - Unlimited requests, no key.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# URL.
+url: "https://antivpn.zombiebot.pl/check/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - vpn
     # Type to determine.
     type: boolean
 ```
