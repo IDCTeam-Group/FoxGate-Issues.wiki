@@ -128,6 +128,9 @@ This is a PAID SERVICE. Requires plan "Business" with the price of `$29` and you
 ```yaml
 # Enable this service?
 enabled: false
+# Insert your key here.
+# Don't delete this field!
+key: ""
 # Model request to use.
 model: "JSON"
 # Headers in case is necessary.
@@ -1372,7 +1375,7 @@ values:
 
 # ⛽ ZombieBot
 * 📁 File: **zombiebot.yml**
-* 🔗 URL: https://vpnblocker.net/
+* 🔗 URL: https://antivpn.zombiebot.pl/check/
 
 > [!NOTE]
 > - Unlimited requests, no key.
