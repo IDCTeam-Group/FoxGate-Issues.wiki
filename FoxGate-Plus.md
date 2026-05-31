@@ -196,3 +196,23 @@ Instantly _sends alerts or messages_ to **Telegram** when a player attempts to j
 ➡️ Documentation by **VK**: [dev.vk.com](https://dev.vk.com/en/api/access-token/community-token/in-community-settings)​
 <br/>
 <p align="center"><img width="75%" height="75%" alt="image" src="https://github.com/user-attachments/assets/ee5ca368-d25b-43ef-b544-06e7ad7c9a08" /></p>
+
+***
+
+# 🪴 Addons.
+> [!WARNING]
+> The **addons** works using our **DRM system**, when you bought it while using **Plus Edition** version of FoxGate, it's required to contact me in the [discord server](https://discord.com/invite/FTtVXfj) `(user: @imfoxer)`. You can bought these **addons** through **BuiltByBit** (if you bought the plugin on it) or [**Ko-Fi**](https://ko-fi.zowi.gay/) (contact me in discord after bought).
+<br />
+
+> <p align="center"><h2>Extended ASN List​​​</h2></p>
+
+The plugin has a private list for customers which it's **known ASN List**, where has the objective of **detect VPNs and Tors providers** before reaching to services detection. This it's useful for prevent **certain amount of bot attacks that uses Tor or VPN providers** for joining to the server. The price it's `$4.99 USD`.
+
+***
+
+> <p align="center"><h2>Residential Proxies​​​</h2></p>
+
+My **backend API** and the **plugin .jar** contains check for **Residential Proxies**. When you bought this addon, your license will receive the ability to download residential proxies list (catched from my backend using real providers like **Proxy-Seller**, **711Proxy** and **IPRoyal**) for block with more accurate certain bot-attack and VPN/proxies providers. **THIS FEATURE REQUIRES MAINTAIN "IPRANGE" MODULE AND SOMETIMES CAN HAPPENS BYPASS, THIS MODULE JUST CAN DETECT THE CATCHED IPS BY THE BACKEND, NOT ALL**. The price it's `$1.99 USD`.
+
+> [!NOTE]
+> You can use the same key of the **DRM system** and this addon for use in our **API** for detect **residential proxies**. Take a see our API: https://api.zowi.gay/ip `?key={key}`.
