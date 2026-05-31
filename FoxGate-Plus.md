@@ -111,3 +111,14 @@ known:
 <p align="center">
 <img width="50%" height="50%" alt="image" src="https://github.com/user-attachments/assets/0ee34642-3e15-440e-a228-6010ed8025fa" /><img width="50%" height="50%" alt="image" src="https://github.com/user-attachments/assets/a2fac47c-4c3d-45d5-856f-d8131a6fccd4" />
 </p>
+
+***
+
+<p align="center"><h2>3️⃣ Telegram Forward: Notifications through Telegram.​​</h2></p>
+
+Instantly _sends alerts or messages_ to **Telegram** when a player attempts to join using a **VPN**, **Proxy**, or has been blocked due to their **Country**, **ASN**, **ISPFilter module** or **IPRange module**. You can use this feature to send to a **user**, **group** or **supergroup (threads supported)** using a **bot of Telegram**. You can follow the instructions made by **Telegram** or contact to our discord server for help.​
+​\
+\
+➡️ Documentation by Telegram: [core.telegram.org](https://core.telegram.org/bots#how-do-i-create-a-bot)​
+<br/>
+<p align="center"><img width="75%" height="75%" alt="image" src="https://github.com/user-attachments/assets/45ada73e-bb1f-4b2a-abae-b3506a0b1ce9" /></p>
