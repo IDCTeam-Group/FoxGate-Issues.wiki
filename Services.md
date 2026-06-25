@@ -981,6 +981,9 @@ values:
 > - 100 daily requests, no account.
 > - 1k daily requests, free account.
 > - Unlimited requests, premium account.
+>
+> Removed since `1.2.0-pre6`/`1.0.9-pre7` _(25/06/2026)_
+> "Service isn't anymore an antivpn blocker: The service removed AntiVPN endpoints."
 ```yaml
 # Enable this service?
 enabled: true
