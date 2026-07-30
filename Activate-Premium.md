@@ -1,6 +1,6 @@
 ### 🔗 Trusted links for bought this plugin.
 - [BuiltByBit](https://builtbybit.com/resources/61530)
-- [Polymart](https://polymart.org/resource/7327/)
+- [Polymart](https://polymart.org/resource/7327/) (unsupported, customers can migrate to other platforms)
 - [SpigotMC](https://www.spigotmc.org/resources/123563/)
 - [Leaf Delta](https://leafdelta.com/market/ImZowi/plugins/foxgate)
 
