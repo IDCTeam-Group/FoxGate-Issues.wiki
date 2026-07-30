@@ -2,6 +2,7 @@
 - [BuiltByBit](https://builtbybit.com/resources/61530)
 - [Polymart](https://polymart.org/resource/7327/)
 - [SpigotMC](https://www.spigotmc.org/resources/123563/)
+- [Leaf Delta](https://leafdelta.com/market/ImZowi/plugins/foxgate)
 
 Avoid being scammed by purchasing the plugin from sites outside the submitted listing!
 
