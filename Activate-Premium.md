@@ -1,6 +1,6 @@
 ### 🔗 Trusted links for bought this plugin.
 - [BuiltByBit](https://builtbybit.com/resources/61530)
-- [Polymart](https://polymart.org/resource/7327/) (unsupported, customers can migrate to other platforms)
+- [voxel.shop](https://voxel.shop/resource/7327/) (unsupported, customers can migrate to other platforms)
 - [SpigotMC](https://www.spigotmc.org/resources/123563/)
 - [Leaf Delta](https://leafdelta.com/market/ImZowi/plugins/foxgate)
 
@@ -47,8 +47,8 @@ If you’ve purchased **FoxGate Plus** `(formerly, Premium)`, you’ll need to v
 
 2. After verification made automatically by **BuiltByBit** bot, DM `@imfoxer` or ask in the `#🛒┃cust-foxgate` channel to get your license key.
 
-## 🟢 Polymart
-👉 [View Product on Polymart](https://polymart.org/product/7327/foxgate-antivpn-premium/)
+## 🟢 voxel.shop
+👉 [View Product on voxel.shop](https://voxel.shop/product/7327/foxgate-antivpn-premium/)
 
 ### ➡ Option 1
 1. Take a screenshot of the plugin page that shows your account/nickname.
@@ -66,6 +66,14 @@ If you’ve purchased **FoxGate Plus** `(formerly, Premium)`, you’ll need to v
 /verify
 ```
 (Command in `#💾┃commands`)
+
+## 🟣 Leaf Delta
+👉 [View Product on Leaf Delta](https://leafdelta.com/market/ImZowi/plugins/foxgate)
+
+### ➡ Option 1
+1. Take a screenshot of the plugin page that shows your account/nickname.
+2. Send it via DM to `@imfoxer` on Discord ([`join to our discord server`](https://discord.zowi.gay/)).
+3. Once verified, you’ll receive your license key.
 
 2. After verification made automatically by **Polymart** bot, DM `@imfoxer` or ask in the `#🛒┃cust-foxgate` channel to get your license key.
 
