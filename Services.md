@@ -28,10 +28,11 @@ values:
     # Fields to check.
     fields:
     - "security.bogon"
-    - "security.vpn"
+    - "security.vpn.detected"
     - "security.proxy"
     - "security.hosting"
     - "security.residential_proxy.detected"
+    - "security.abuser.detected"
     - "security.tor"
     # Type to determine.
     type: boolean
