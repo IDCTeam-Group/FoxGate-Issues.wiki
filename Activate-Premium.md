@@ -3,6 +3,7 @@
 - [voxel.shop](https://voxel.shop/resource/7327/) (unsupported, customers can migrate to other platforms)
 - [SpigotMC](https://www.spigotmc.org/resources/123563/)
 - [Leaf Delta](https://leafdelta.com/market/ImZowi/plugins/foxgate)
+- [MC-Foundry](https://mc-foundry.com/p/foxgate-antivpn)
 
 Avoid being scammed by purchasing the plugin from sites outside the submitted listing!
 
@@ -67,6 +68,8 @@ If you’ve purchased **FoxGate Plus** `(formerly, Premium)`, you’ll need to v
 ```
 (Command in `#💾┃commands`)
 
+2. After verification made automatically by **Polymart** bot, DM `@imfoxer` or ask in the `#🛒┃cust-foxgate` channel to get your license key.
+
 ## 🟣 Leaf Delta
 👉 [View Product on Leaf Delta](https://leafdelta.com/market/ImZowi/plugins/foxgate)
 
@@ -75,7 +78,13 @@ If you’ve purchased **FoxGate Plus** `(formerly, Premium)`, you’ll need to v
 2. Send it via DM to `@imfoxer` on Discord ([`join to our discord server`](https://discord.zowi.gay/)).
 3. Once verified, you’ll receive your license key.
 
-2. After verification made automatically by **Polymart** bot, DM `@imfoxer` or ask in the `#🛒┃cust-foxgate` channel to get your license key.
+## 🟤 MC-Foundry
+👉 [View Product on MC-Foundry](https://mc-foundry.com/p/foxgate-antivpn)
+
+### ➡ Option 1
+1. Take a screenshot of the plugin page that shows your account/nickname.
+2. Send it via DM to `@imfoxer` on Discord ([`join to our discord server`](https://discord.zowi.gay/)).
+3. Once verified, you’ll receive your license key.
 
 # ✨ Do you already has a key?
 To use the key, go to `/plugins/FoxGate/config.yml` and complete the first field, it's like the next:
