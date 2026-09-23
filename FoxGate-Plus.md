@@ -6,6 +6,7 @@
 * [voxel.shop](https://polymart.org/resource/7327/) (unsupported, customers can migrate to other platforms)
 * [SpigotMC](https://www.spigotmc.org/resources/123563/)
 * [Leaf Delta](https://leafdelta.com/market/ImZowi/plugins/foxgate)
+* [MC-Foundry](https://mc-foundry.com/p/foxgate-antivpn)
 <br/>
 
 # 🪄 Features.
