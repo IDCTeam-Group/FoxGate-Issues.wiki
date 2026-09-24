@@ -3,7 +3,7 @@ You can find 📘 **Wiki**`/`**Documentation** and ❓ **FAQ's**.
 
 # ❓ FAQs.
 
-### 1️⃣ I get blocked for VPN or another module in the plugin, what I can do?
+### 1️⃣ I got blocked for VPN or another module in the plugin, what I can do?
 > R: There are two sides for this response, User and server Owner.
 > * 👤 **User**: Normally, the user needs to check if he has any type of Proxy or VPN in their background, you need to disable it. The plugin **works and his mission is block VPNs and proxies**. Otherwise, if theres a false flag, you need to contact to our server in case the module isn't related to **Services** (external APIs, uncontrollable for us), **IPLimiter** (the server limits your connection to **X amount of connecteds users in one IP**) or **Bogon** (this means, the server **is giving private local IPs**, should not give); if there isn't the case, you can join to our **discord server** (of the plugin) for request an unblock **ONLY** if is false flag (modules, like: **ASN**, **IPRange** and **ISPFilter**). ⚠️ **FOR KNOW WHAT MODULE BLOCKED YOU, CHECK THE LAST LINE OF THE KICK MESSAGE**.
 > 
