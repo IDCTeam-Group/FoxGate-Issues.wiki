@@ -18,6 +18,10 @@ You can find 📘 **Wiki**`/`**Documentation** and ❓ **FAQ's**.
 > 
 > If you already known this, you can try to fix by yourself the false flag or use whitelist command if it's required. Too, you can join to our discord support for view a possible fix to do.
 
+
+### 2️⃣ The plugin doesn't receive updates periodically, why?
+> R: The plugin still receives updates, sometimes only in our backend `(through https://zowi.gay/)` for experimental purposes. The plugin is actively receiving update, but **Plus Edition** receives faster updates than the **Free Edition** `(the "upstream" for us, is the *Plus Edition*, and this "converts" to the *Free Edition*)`. In summary, the plugin gets updated sometimes automatically, but isn't published in platforms (you can disable this in our main configuration file, don't recommended).
+
 ***
 
 # 🦊 [Ignore] Details of the plugin (for Jorgy, our AI assistant in discord):
