@@ -22,17 +22,18 @@ vls: "2"
 # Don't delete this field!
 key: ""
 # URL.
-url: "https://api.zowi.gay/{IP}?key={KEY}"
+url: "https://api.zowi.gay/{IP}?key={KEY}&feature=security"
 # Values to check.
 values:
     # Fields to check.
     fields:
     - "security.bogon"
     - "security.vpn.detected"
-    - "security.proxy"
+    - "security.proxy.detected"
     - "security.hosting"
     - "security.residential_proxy.detected"
     - "security.abuser.detected"
+    - "security.crawler.detected"
     - "security.tor"
     # Type to determine.
     type: boolean
@@ -868,6 +869,39 @@ values:
     type: boolean
 ```
 
+# ⛽ IPRegistry
+* 📁 File: **ipregistry.yml**
+* 🔗 URL: https://ipregistry.co/
+
+> [!NOTE]
+> - Check it here: https://ipregistry.co/pricing/
+```yaml
+# Enable this service?
+enabled: false
+# Model request to use.
+model: "JSON"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://api.ipregistry.co/{IP}?fields=security&key={KEY}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "security.is_abuser"
+    - "security.is_attacker"
+    - "security.is_cloud_provider"
+    - "security.is_proxy"
+    - "security.is_relay"
+    - "security.is_tor"
+    - "security.is_tor_exit"
+    - "security.is_vpn"
+    - "security.is_threat"
+    # Type to determine.
+    type: boolean
+```
+
 # ⛽ IPRisk
 * 📁 File: **iprisk.yml**
 * 🔗 URL: https://api.iprisk.info/
@@ -1164,9 +1198,6 @@ values:
 > - 100 daily requests, no key.
 > - 1k daily requests, free account.
 > - 10k-512m daily requests, paid account.
-
-> [!WARNING]
-> This use **2 requets**, why? We use the field `'vpn=3'` (3) to check for __vpn and proxy__, in the Documentation say this will use 2 request instead of 1. Set to '1' for only check 'VPN' or '2' to only check 'PROXY', and only use 1 request.
 ```yaml
 # Enable this service?
 enabled: false
@@ -1176,15 +1207,32 @@ model: "JSON"
 # Don't delete this field!
 key: ""
 # URL.
-url: "https://proxycheck.io/v2/{IP}?vpn=3&key={KEY}"
+url: "https://proxycheck.io/v3/{IP}?key={KEY}&short=1"
 # Values to check.
 values:
     # Fields to check.
     fields:
-    - "{IP}.proxy"
-    - "{IP}.vpn"
+    - "detections.proxy"
+    - "detections.vpn"
+    - "detections.tor"
+    - "detections.hosting"
+    - "detections.anonymous"
+    - "detections.compromised"
+    # Conditions to flag.
+    # Useful in case you need this for an API with score level or conditions based.
+    conditions:
+        # Bypass
+        # Conditions to make player doesn't get detected for this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        bypass: {}
+        # Flag
+        # Conditions to make flag player in this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        flag:
+            '1':
+            - "{detections.risk}>=75"
     # Type to determine.
-    type: "yes"
+    type: boolean
 ```
 
 # ⛽ ProxyRadar
