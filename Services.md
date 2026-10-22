@@ -10,7 +10,7 @@ This it's an alternative page to view all real comments for our default services
 > - Key based, 500 requests per minute (FoxGate+ Extended customers).
 > - Key based, pay-as-you-want, where: $1.99/1k-requests (permanent, user receives a key).
 >
-> Based in detection about **ASN**, **Known ranges** and **Residential Proxies providers** (currently: **IPRoyal**, **Proxy-Seller** and **711Proxy**, soon more).
+> Based in detection about **company** checking, **infrastructure checking** for detecting VPNs and **Residential Proxies providers** (currently: **IPRoyal**, **Proxy-Seller** and **711Proxy**, soon more).
 ```yaml
 # Enable this service?
 enabled: true
