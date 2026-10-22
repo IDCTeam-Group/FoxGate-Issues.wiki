@@ -2,7 +2,7 @@ This it's an alternative page to view all real comments for our default services
 
 # ⭐🦊 Zowi's Central
 * 📁 File: **zowicentral.yml**
-* 🔗 URL: https://central.zowi.gay/
+* 🔗 URL: https://zowi.gay/
 
 > [!NOTE]
 > - No key, 150 requests per minute.
