@@ -1,9 +1,9 @@
 ### 🔗 Trusted links for bought this plugin.
-- [BuiltByBit](https://builtbybit.com/resources/61530)
+- [BuiltByBit](https://builtbybit.com/resources/61530) (Preferred)
 - [voxel.shop](https://voxel.shop/resource/7327/) (unsupported, customers can migrate to other platforms)
 - [SpigotMC](https://www.spigotmc.org/resources/123563/)
 - [Leaf Delta](https://leafdelta.com/market/ImZowi/plugins/foxgate)
-- [MC-Foundry](https://mc-foundry.com/p/foxgate-antivpn)
+- [MC-Foundry](https://mc-foundry.com/p/foxgate-antivpn) (Preferred)
 
 Avoid being scammed by purchasing the plugin from sites outside the submitted listing!
 
@@ -14,7 +14,7 @@ Avoid being scammed by purchasing the plugin from sites outside the submitted li
 - **Directly**: https://discord.com/invite/FTtVXfj
 
 # 🔑 How to verify your purchase?
-If you’ve purchased **FoxGate Plus** `(formerly, Premium)`, you’ll need to verify your purchase in order to receive your license key.
+If you’ve purchased **FoxGate+** `(formerly, Premium)`, you’ll need to verify your purchase in order to receive your license key.
 
 ➡ You can verify your purchase through the platform where you bought the plugin:
 
@@ -85,6 +85,13 @@ If you’ve purchased **FoxGate Plus** `(formerly, Premium)`, you’ll need to v
 1. Take a screenshot of the plugin page that shows your account/nickname.
 2. Send it via DM to `@imfoxer` on Discord ([`join to our discord server`](https://discord.zowi.gay/)).
 3. Once verified, you’ll receive your license key.
+
+### ➡ Option 2 (fastest)
+1. Use the official **MC-Foundry bot** in the [FoxGate Discord](https://discord.zowi.gay/):
+```
+/sync
+```
+(Command in `#💾┃commands`)
 
 # ✨ Do you already has a key?
 To use the key, go to `/plugins/FoxGate/config.yml` and complete the first field, it's like the next:
