@@ -1,6 +1,6 @@
 ### 🔗 Trusted links for bought this plugin.
 - [BuiltByBit](https://builtbybit.com/resources/61530) (Preferred)
-- [voxel.shop](https://voxel.shop/resource/7327/) (unsupported, customers can migrate to other platforms)
+- [voxel.shop](https://voxel.shop/resource/7327/) (Unsupported, customers can migrate to other platform)
 - [SpigotMC](https://www.spigotmc.org/resources/123563/)
 - [Leaf Delta](https://leafdelta.com/market/ImZowi/plugins/foxgate)
 - [MC-Foundry](https://mc-foundry.com/p/foxgate-antivpn) (Preferred)
