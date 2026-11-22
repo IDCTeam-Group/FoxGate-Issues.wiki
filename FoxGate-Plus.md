@@ -214,7 +214,7 @@ The plugin has a private list for customers which it's **known ASN List**, where
 
 > <p align="center"><h2>Residential Proxies​​​</h2></p>
 
-My **backend API** and the **plugin .jar** contains check for **Residential Proxies**. When you bought this addon, your license will receive the ability to download residential proxies list (catched from my backend using real providers like **Proxy-Seller**, **711Proxy** and **IPRoyal**) for block with more accurate certain bot-attack and VPN/proxies providers. **THIS FEATURE REQUIRES MAINTAIN "IPRANGE" MODULE AND SOMETIMES CAN HAPPENS BYPASS, THIS MODULE JUST CAN DETECT THE CATCHED IPS BY THE BACKEND, NOT ALL**. The price it's `$1.99 USD`.
+My **backend API** and the **plugin .jar** contains check for **Residential Proxies**. When you bought this addon, your license will receive the ability to download residential proxies list (catched from my backend using real providers like **Proxy-Seller**, **711Proxy**, **IPRoyal** and **Proxies.Fo**) for block with more accurate certain bot-attack and VPN/proxies providers. **THIS FEATURE REQUIRES MAINTAIN "IPRANGE" MODULE AND SOMETIMES CAN HAPPENS BYPASS, THIS MODULE JUST CAN DETECT THE CATCHED IPS BY THE BACKEND, NOT ALL**. The price it's `$1.99 USD`.
 
 > [!NOTE]
 > You can use the same key of the **DRM system** and this addon for use in our **API** for detect **residential proxies**. Take a see our API: https://api.zowi.gay/ip `?key={key}`.
