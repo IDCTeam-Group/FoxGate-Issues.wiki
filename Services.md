@@ -7,10 +7,10 @@ This it's an alternative page to view all real comments for our default services
 > [!NOTE]
 > - No key, 250 requests per minute.
 > - Key based, 500 requests per minute (FoxGate+ Non-Extended and Residential Proxy Tools customers).
-> - Key based, 1.000 requests per minute (FoxGate+ Extended customers).
+> - Key based, 1k requests per minute (FoxGate+ Extended customers).
 > - Key based, pay-as-you-want, where: $1.99/1k-requests (permanent, user receives a key).
 >
-> Based in detection about **company** checking, **infrastructure checking** for detecting VPNs and **Residential Proxies providers** (currently: **IPRoyal**, **Proxy-Seller** and **711Proxy**, soon more).
+> Based in detection about **company** checking, **infrastructure checking** for detecting VPNs and **Residential Proxies providers** (currently: **IPRoyal**, **Proxy-Seller**, **711Proxy** and **Proxies.Fo**, soon more).
 ```yaml
 # Enable this service?
 enabled: true
@@ -73,7 +73,7 @@ values:
 
 > [!NOTE]
 > 💼 https://www.abuseipdb.com/login
-> - 1.000 daily requests, free account.
+> - 1k daily requests, free account.
 > - 10k daily requests, "Basic" plan.
 > - 50k daily requests, "Premium" plan.
 > - "CUSTOM" daily requests, "Enterprise" plan.
@@ -504,12 +504,12 @@ values:
 * 🔗 URL: https://ip2location.io/
 
 > [!NOTE]
-> 💼 https://ip2location.io/sign-up
-> - 500 requests per day, no key, only proxy detection.
-> - 30k monthly requests, "free" plan, basic vpn detection.
-> - 150k monthly requests, "starter" plan, basic vpn detection.
-> - 300k monthly requests, "plus" plan, advanced vpn detection.
-> - 600k monthly requests, "security" plan, full vpn detection.
+> 💼 https://www.ip2location.io/pricing
+> - 1k requests per day, open proxy detection only, no key.
+> - 50k requests per month, open proxy detection only, "Free" plan.
+> - 150k requests per month, open proxy detection only, "Starter" plan.
+> - 300k requests per month, includes all security flags, "Plus" plan.
+> - 600k requests per month, includes all security flags, "Security" plan.
 ```yaml
 # Enable this service?
 enabled: false
@@ -520,8 +520,9 @@ model: "JSON"
 #
 # I changed here because if "key" parameters is
 # in the URL, this make like this is trying to
-# use a key. Delete '#' under and delete 'key: ""',
-# remember to replace 'KEY' with your API key.
+# use a key. Delete '#' below of this and remove
+# 'key: ""', remember to replace 'KEY' with your
+# API key.
 #key: "&key=KEY"
 key: ""
 # URL.
@@ -529,22 +530,18 @@ url: "https://api.ip2location.io/?ip={IP}&format=json{KEY}"
 # Values to check.
 values:
     # Fields to check.
-    # "is_proxy" only field if you don't has "Security" plan, the
-    # others if you pay 499$ for this...
+    # "is_proxy" only field if you don't has "Plus" or above plan.
     fields:
     - "is_proxy"
     - "proxy.is_vpn"
     - "proxy.is_tor"
+    - "proxy.is_data_center"
     - "proxy.is_public_proxy"
     - "proxy.is_web_proxy"
-    - "proxy.is_web_crawler"
     - "proxy.is_residential_proxy"
-    - "proxy.is_botnet"
-    - "proxy.is_spammer"
-    - "proxy.is_scanner"
     - "proxy.is_consumer_privacy_network"
     - "proxy.is_enterprise_private_network"
-    - "proxy.is_data_center"
+    - "proxy.is_botnet"
     # Type to determine.
     type: boolean
 ```
@@ -1421,6 +1418,49 @@ values:
     # Fields to check.
     fields:
     - "host-ip"
+    # Type to determine.
+    type: boolean
+```
+
+# ⛽ VPNDetection
+* 📁 File: **vpndetection.yml**
+* 🔗 URL: https://vpndetection.io/
+
+> [!NOTE]
+> 💼 https://vpndetection.io/pricing
+> - 50k requests per month, tor and relay options (vpn flag available until you reach the ratelimit/out-of-quota), non-key and "Free" plan.
+> - 100k-5M requests per month, includes all security flags, "Data" plan.
+> - Pay-as-you-want requests per month, includes all security flags, "Custom" plan.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# VLs to add when a player get detected.
+vls: "2"
+# Insert your key here.
+# Don't delete this field!
+key: ""
+# URL.
+url: "https://api.vpndetection.io/{IP}"
+# Headers in case is necessary.
+#
+# Set to: 'headers: []' to disable.
+headers:
+    'X-Api-Key': '{KEY}'
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "is_vpn"
+    - "is_relay"
+    - "is_tor"
+    - "is_hosting"
+    - "is_resproxy"
+    - "is_dcproxy"
+    - "is_mobproxy"
+    - "is_ispproxy"
+    - "is_pubproxy"
     # Type to determine.
     type: boolean
 ```
