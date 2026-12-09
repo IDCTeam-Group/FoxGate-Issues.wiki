@@ -518,10 +518,11 @@ model: "JSON"
 # Insert your key here.
 # Don't delete this field!
 #
-# I changed here because if "key" parameters is
-# in the URL, this make like this is trying to
-# use a key. Delete '#' below of this and remove
-# 'key: ""', remember to replace 'KEY' with your
+# The 'key' parameter is commented here
+# because the provider takes in care if it's
+# present. If you contains one, just uncomment
+# and use it for apply the key.
+#
 # API key.
 #key: "&key=KEY"
 key: ""
