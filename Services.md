@@ -1465,13 +1465,13 @@ values:
 
 > [!NOTE]
 > 💼 https://vpndetection.io/pricing
-> - 10 requests per day, tor and relay options (vpn flag available until you reach the ratelimit/out-of-quota), non-key usage.
+> - Unlimited requests, tor and relay options (vpn flag on the first 10 per day per server IP), non-key usage.
 > - 50k requests per month, tor and relay options (vpn flag available until you reach the ratelimit/out-of-quota), "Free" plan.
 > - 100k-5M requests per month, includes all security flags, "Data" plan.
 > - Pay-as-you-want requests per month, includes all security flags, "Enterprise" plan.
 ```yaml
 # Enable this service?
-enabled: false
+enabled: true
 # Model request to use.
 model: "JSON"
 # VLs to add when a player get detected.
