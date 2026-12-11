@@ -1188,7 +1188,8 @@ values:
             '1':
             - "{score}>=75"
     # Type to determine.
-    type: boolean```
+    type: boolean
+```
 
 # ⛽ ProtectCord
 * 📁 File: **protectcord.yml**
