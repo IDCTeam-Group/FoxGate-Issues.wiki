@@ -508,8 +508,8 @@ values:
 > - 1k requests per day, open proxy detection only, no key.
 > - 50k requests per month, open proxy detection only, "Free" plan.
 > - 150k requests per month, open proxy detection only, "Starter" plan.
-> - 300k requests per month, includes all security flags, "Plus" plan.
-> - 600k requests per month, includes all security flags, "Security" plan.
+> - 300k requests per month, VPN, Tor, residential and other proxy types detected through `is_proxy`, "Plus" plan.
+> - 600k requests per month, includes all security flags (`proxy.*` fields), "Security" plan.
 ```yaml
 # Enable this service?
 enabled: false
@@ -531,7 +531,7 @@ url: "https://api.ip2location.io/?ip={IP}&format=json{KEY}"
 # Values to check.
 values:
     # Fields to check.
-    # "is_proxy" only field if you don't has "Plus" or above plan.
+    # "is_proxy" is the only field returned unless you have the "Security" plan.
     fields:
     - "is_proxy"
     - "proxy.is_vpn"
