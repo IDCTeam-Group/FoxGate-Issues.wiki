@@ -1234,7 +1234,7 @@ values:
 > - 10k-512m daily requests, paid account.
 ```yaml
 # Enable this service?
-enabled: false
+enabled: true
 # Model request to use.
 model: "JSON"
 # Insert your key here.
