@@ -1155,6 +1155,41 @@ values:
     type: boolean
 ```
 
+# ⛽ PaperStream Intel
+* 📁 File: **paperstream.yml**
+* 🔗 URL: https://paperstream.dev/intel
+
+> [!NOTE]
+> - 1.000 requests per minute.
+```yaml
+# Enable this service?
+enabled: true
+# Model request to use.
+model: "JSON"
+# VLs to add when a player get detected.
+vls: "2"
+# URL.
+url: "https://intel.paperstream.dev/v1/ip/{IP}"
+# Values to check.
+values:
+    # Fields to check.
+    fields:
+    - "proxy"
+    - "tor"
+    - "vpn"
+    - "hosting"
+    # Conditions to flag.
+    # Useful in case you need this for an API with score level or conditions based.
+    conditions:
+        # Flag
+        # Conditions to make flag player in this service.
+        # Put a valid condition for this. Leave empty for disable this.
+        flag:
+            '1':
+            - "{score}>=75"
+    # Type to determine.
+    type: boolean```
+
 # ⛽ ProtectCord
 * 📁 File: **protectcord.yml**
 * 🔗 URL: https://protectcord.com/discord
